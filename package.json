@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
+    "build:v2:vercel": "vite build --config vite.config.v2.ts && node scripts/vercel-output-v2.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
