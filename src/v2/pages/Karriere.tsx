@@ -1,87 +1,77 @@
-// BeFi v2 — Karriere. Ported from Karriere.jsx.
-import { MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Header } from "@/v2/components/Header";
-import { Footer } from "@/v2/components/Footer";
-import { V2Page } from "@/v2/components/V2Page";
-import {
-  Button,
-  CardGrid,
-  CtaBand,
-  IconCard,
-  PageHero,
-  Section,
-  SectionHead,
-  cardCls,
-  cardTextCls,
-  cardTitleCls,
-} from "@/v2/components/primitives";
-import { perks, jobs } from "@/v2/data/befi";
+import { Page } from "@/v2/components/Page";
+import { ArrowLink, ContactBand, PageHeader, Section, Split, h2Cls, h3Cls, smallCls } from "@/v2/components/primitives";
+import { company, jobs } from "@/v2/data/befi";
+
+const applyHref = (title: string) => `${company.emailHref}?subject=${encodeURIComponent(`Bewerbung ${title}`)}`;
 
 export default function Karriere() {
   return (
-    <V2Page>
-      <Header active="karriere" />
-      <PageHero
-        trail={[{ label: "Home", href: "/" }, { label: "Karriere" }]}
-        eyebrow="Karriere"
+    <Page title="Karriere">
+      <PageHeader
+        trail={[{ label: "Startseite", href: "/" }, { label: "Karriere" }]}
         title="Arbeiten bei BeFi"
-        lead="Werden Sie Teil eines eingespielten Schweizer Teams – mit fairer Anstellung, kurzen Wegen und echter Wertschätzung."
+        lead="Wir suchen laufend Leute, die anpacken und zuverlässig arbeiten: in der Reinigung, in der Hauswartung und im Garten."
       />
 
       <Section>
-        <SectionHead
-          eyebrow="Warum BeFi"
-          title="Was Sie"
-          titleMuted="bei uns erwartet."
-          lead="Ein Arbeitgeber, der anpackt – und auf den Sie sich verlassen können."
-        />
-        <CardGrid>
-          {perks.map((p) => (
-            <IconCard key={p.title} icon={p.icon} title={p.title} description={p.description} />
-          ))}
-        </CardGrid>
-      </Section>
-
-      <Section tone="sunk">
-        <SectionHead
-          eyebrow="Offene Stellen"
-          title="Aktuelle Vakanzen"
-          lead="Keine passende Stelle dabei? Wir freuen uns über Ihre Initiativbewerbung."
-        />
-        <div className="flex flex-col gap-4">
-          {jobs.map((j) => (
-            <div
-              key={j.title}
-              className={cn(cardCls, "flex flex-wrap items-center justify-between gap-5 p-7")}
+        <h2 className={cn(h2Cls, "mb-10")}>Offene Stellen</h2>
+        <ul className="border-t border-ink/80">
+          {jobs.map((job) => (
+            <li
+              key={job.title}
+              className="grid gap-x-12 gap-y-4 border-b border-line py-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)_auto]"
             >
-              <div className="flex-[1_1_360px]">
-                <div className="mb-3 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full bg-befi-brand-tint px-3 py-1 text-[13px] font-semibold text-befi-brand">
-                    {j.type}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[13px] text-befi-muted">
-                    <MapPin size={13} />
-                    {j.location}
-                  </span>
-                </div>
-                <h3 className={cn(cardTitleCls, "mb-1")}>{j.title}</h3>
-                <p className={cardTextCls}>{j.description}</p>
+              <div>
+                <h3 className="text-[1.35rem] font-semibold leading-tight">{job.title}</h3>
+                <p className={cn(smallCls, "mt-2 text-muted")}>
+                  {job.workload} · {job.location}
+                </p>
               </div>
-              <Button to="/kontakt" className="shrink-0">
-                Bewerben
-              </Button>
-            </div>
+              <p>{job.description}</p>
+              <div>
+                <ArrowLink href={applyHref(job.title)} className="whitespace-nowrap">
+                  Schriftlich bewerben
+                </ArrowLink>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className={cn(smallCls, "mt-6 max-w-[62ch] text-muted")}>
+          Bewerbungen bitte mit Lebenslauf an {company.email}. Wenn keine passende Stelle ausgeschrieben ist, freuen
+          wir uns auch über Ihre Initiativbewerbung.
+        </p>
       </Section>
 
-      <CtaBand
-        title="Werden Sie Teil des Teams"
-        text="Auch ohne passende Stelle: Senden Sie uns Ihre Initiativbewerbung – wir melden uns zeitnah."
-        primary={{ label: "Initiativ bewerben", href: "/kontakt" }}
+      <Section tone="mist">
+        <Split title="Lehre im Facility Management">
+          <p className="max-w-[60ch] text-[1.1rem] text-ink">
+            Wir bilden Lernende aus. In der Lehre arbeiten Sie von Anfang an auf echten Liegenschaften mit, lernen
+            Reinigung, Unterhalt und Haustechnik kennen und übernehmen früh Verantwortung.
+          </p>
+          <ul className="mt-8 grid gap-x-10 border-t border-ink/80 sm:grid-cols-2">
+            {[
+              "Vielseitige, abwechslungsreiche Arbeit",
+              "Praxis vom ersten Tag an",
+              "Arbeit im Team und Kontakt mit Kunden",
+              "Gute Aussichten nach dem Abschluss",
+            ].map((item) => (
+              <li key={item} className={cn(h3Cls, "border-b border-line py-4 font-medium")}>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <ArrowLink href={applyHref("Lehrstelle")} className="mt-8">
+            Für eine Lehrstelle anfragen
+          </ArrowLink>
+        </Split>
+      </Section>
+
+      <ContactBand
+        title="Fragen zu einer Stelle?"
+        text="Rufen Sie uns an. Wir sagen Ihnen, was die Arbeit mit sich bringt und wie es nach der Bewerbung weitergeht."
+        action={{ label: "E-Mail schreiben", href: applyHref("") }}
       />
-      <Footer />
-    </V2Page>
+    </Page>
   );
 }

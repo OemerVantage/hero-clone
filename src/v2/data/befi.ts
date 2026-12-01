@@ -1,49 +1,9 @@
-// BeFi v2 — content (German / Swiss High German), ported from the design handoff
-// (ui_kits/website/data.jsx → window.BEFI) into a typed module.
-// Images resolve from /public/images (already present in this repo).
-import type { IconName } from "@/v2/lib/icons";
+// Content of the BeFi website (Swiss High German).
+// Photos are served from /public/images.
 
 const IMG = "/images/";
 
-export type ServiceCategory = "hauswartung" | "reinigung";
-
-export interface ContactInfo {
-  name: string;
-  role: string;
-  phone: string;
-  phoneHref: string;
-  email: string;
-  emailHref: string;
-  address: string;
-  image: string;
-}
-
-export interface HeroStat {
-  value: string;
-  suffix: string;
-  label: string;
-}
-
-export interface ValueProp {
-  icon: IconName;
-  title: string;
-  description: string;
-  highlight: string;
-}
-
-export interface ServiceTeaser {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  features: string[];
-}
-
-export interface CategoryMeta {
-  label: string;
-  short: string;
-  description: string;
-}
+export type ServiceCategory = "reinigung" | "hauswartung";
 
 export interface Service {
   slug: string;
@@ -51,29 +11,26 @@ export interface Service {
   category: ServiceCategory;
   short: string;
   description: string;
-  image: string;
-  features: string[];
-  inclusive: string[];
+  image?: string;
+  imageAlt?: string;
+  scope: string[];
 }
 
-export interface ProcessStep {
-  icon: IconName;
-  title: string;
-  description: string;
-  duration: string;
-}
-
-export interface Guarantee {
-  icon: IconName;
-  value: string;
+export interface CategoryMeta {
   label: string;
   description: string;
+  image: string;
+  imageAlt: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
+export interface TitledText {
+  title: string;
+  text: string;
+}
+
+export interface Fact {
+  value: string;
+  label: string;
 }
 
 export interface Faq {
@@ -81,204 +38,539 @@ export interface Faq {
   answer: string;
 }
 
-export interface Milestone {
-  year: string;
-  title: string;
-  description: string;
-}
-
-export interface TeamMember {
-  name: string;
-  role: string;
-  group: string;
-  /** Personenfoto – wird später pro Eintrag ergänzt. */
-  image?: string;
-}
-
 export interface Job {
   title: string;
-  type: string;
+  workload: string;
   location: string;
   description: string;
 }
 
-export interface IconCard {
-  icon: IconName;
-  title: string;
-  description: string;
+export interface Photo {
+  src: string;
+  alt: string;
+  caption: string;
 }
 
-export interface ReferenceProject {
-  title: string;
-  scope: string;
-  services: string[];
-  image: string;
-}
-
-export interface BefiSoft {
-  tagline: string;
-  intro: string;
-  features: IconCard[];
-}
-
-export const contact: ContactInfo = {
-  name: "Fisnik Dauti",
-  role: "Geschäftsführer",
-  phone: "+41 52 536 69 84",
+/** Company record. Legal form, seat, address and UID as published in the commercial register. */
+export const company = {
+  name: "BeFi Facility Services AG",
+  street: "Franz-Burckhardt-Strasse 1",
+  city: "8404 Winterthur",
+  phone: "052 536 69 84",
   phoneHref: "tel:+41525366984",
   email: "info@befi-fs.ch",
   emailHref: "mailto:info@befi-fs.ch",
-  address: "Franz-Burckhardt-Strasse 1, 8404 Winterthur",
-  image: IMG + "team-anerkennung.jpg",
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=Franz-Burckhardt-Strasse+1%2C+8404+Winterthur",
+  hours: "Montag bis Freitag, 07.30 bis 17.30 Uhr",
+  managingDirector: "Fisnik Dauti",
+  legalForm: "Aktiengesellschaft",
+  uid: "CHE-296.770.413",
+  register: "Handelsregister des Kantons Zürich",
 };
 
-export const heroStats: HeroStat[] = [
-  { value: "15", suffix: "+", label: "Jahre Erfahrung" },
-  { value: "500", suffix: "+", label: "Zufriedene Kunden" },
-  { value: "1'000", suffix: "+", label: "Betreute Objekte" },
-];
-
-/** Key figures shown in „Über uns“ (Home) and on Referenzen. */
-export const companyStats: HeroStat[] = [
-  ...heroStats,
-  { value: "98", suffix: "%", label: "Kundenzufriedenheit" },
-];
-
-export const values: ValueProp[] = [
-  { icon: "Handshake", title: "Alles aus einer Hand", description: "Reinigung, Hauswartung und Garten – ein Vertrag, ein Ansprechpartner, ein Qualitätsstandard.", highlight: "1 Partner" },
-  { icon: "MapPin", title: "Regional verwurzelt", description: "Aus Winterthur für die Region – schnelle Reaktionszeiten, persönliche Betreuung, keine Konzernstrukturen.", highlight: "Winterthur" },
-  { icon: "ShieldCheck", title: "Geprüfte Qualität", description: "Strukturierte Qualitätskontrollen, geschultes Personal und dokumentierte Abläufe nach Schweizer Standard.", highlight: "Swiss made" },
-  { icon: "Clock", title: "Verlässlich seit 2011", description: "Über 500 Kunden vertrauen uns mit 1'000 Objekten – von KMU über Verwaltung bis Eigentümer.", highlight: "15+ Jahre" },
-];
-
-// Home 3-up teaser
-export const services: ServiceTeaser[] = [
-  { id: "01", title: "Reinigung & Unterhalt", description: "Professionelle Reinigungsarbeiten für Wohnungen, Büros und Industrieräume. Von der Unterhaltsreinigung bis zur Spezialreinigung – wir sorgen für makellose Sauberkeit.", image: IMG + "treppenreinigung.jpg", features: ["Unterhaltsreinigung", "Spezialreinigung", "Bauendreinigung"] },
-  { id: "02", title: "Hauswartung & Technik", description: "Laufende Betreuung und Pflege von Immobilien – technisch und organisatorisch. Wir sorgen für Funktionalität, Sicherheit und Werterhalt Ihrer Liegenschaft.", image: IMG + "hauswartung-technik.jpg", features: ["Technische Wartung", "Hauswartdienste", "Winterdienst"] },
-  // Platzhalter (placeholder.svg) – echtes Garten-Foto folgt später.
-  { id: "03", title: "Garten & Aussenanlagen", description: "Gartenpflege und Grünflächenbetreuung für gepflegte und einladende Aussenbereiche. Das ganze Jahr über kümmern wir uns um Ihre Grünanlagen.", image: IMG + "placeholder.svg", features: ["Gartenpflege", "Grünflächen", "Pflanzenpflege"] },
+/** Key figures as published on befi-fs.ch. */
+export const facts: Fact[] = [
+  { value: "Über 15 Jahre", label: "Erfahrung in der Gebäudebetreuung" },
+  { value: "Über 140", label: "Mitarbeiterinnen und Mitarbeiter" },
+  { value: "1,7 Mio. m²", label: "gereinigte Fläche pro Woche" },
+  { value: "24 Stunden", label: "bis zur Antwort auf Ihre Anfrage" },
 ];
 
 export const categories: Record<ServiceCategory, CategoryMeta> = {
-  hauswartung: { label: "Hauswartung & Technischer Service", short: "Hauswartung", description: "Laufende technische und organisatorische Betreuung Ihrer Liegenschaft – damit Funktionalität, Sicherheit und Werterhalt jederzeit gewährleistet sind." },
-  reinigung: { label: "Reinigung & Unterhaltsreinigung", short: "Reinigung", description: "Vom täglichen Unterhalt bis zur anspruchsvollen Spezialreinigung – diskret, gründlich und nach individuell vereinbartem Plan." },
+  reinigung: {
+    label: "Reinigung",
+    description:
+      "Vom wöchentlichen Unterhalt bis zur einmaligen Spezialreinigung. Rhythmus und Umfang legen wir mit Ihnen fest und halten sie schriftlich fest.",
+    image: IMG + "treppenreinigung.jpg",
+    imageAlt: "Mitarbeiterin reinigt das Geländer in einem Treppenhaus",
+  },
+  hauswartung: {
+    label: "Hauswartung, Technik und Garten",
+    description:
+      "Wir schauen regelmässig zu Ihrer Liegenschaft: Kontrollgänge, Unterhalt der Haustechnik, Umgebungspflege und Winterdienst.",
+    image: IMG + "hauswartung-technik.jpg",
+    imageAlt: "Hauswart erfasst Zählerstände im Technikraum auf dem Tablet",
+  },
 };
 
-export const allServices: Service[] = [
-  { slug: "technischer-dienst", title: "Technischer Dienst", category: "hauswartung", short: "Wartung und Instandhaltung technischer Anlagen Ihrer Liegenschaft.", description: "Wir übernehmen die technische Betreuung Ihrer Immobilie – von der regelmässigen Kontrolle bis zur Reparatur. Heizung, Lüftung, Sanitär und Elektrik bleiben in einwandfreiem Zustand, damit Sie sich um nichts kümmern müssen.", image: IMG + "hauswartung-technik.jpg", features: ["Heizungswartung", "Sanitäranlagen", "Elektrokontrollen", "Lüftungstechnik", "24h Notfalldienst"], inclusive: ["Wartung von Heizungs- und Lüftungsanlagen", "Kontrolle und Pflege der Sanitärinstallationen", "Elektro-Sicherheitskontrollen nach NIV", "Koordination und Begleitung von Fremdfirmen", "Dokumentation aller Wartungsarbeiten", "24h Notfallbereitschaft bei Störungen"] },
-  { slug: "winterdienst", title: "Winterdienst", category: "hauswartung", short: "Schneeräumung und Eisbekämpfung für sichere Zugänge und Wege.", description: "Sobald der erste Schnee fällt, sind wir vor Ort. Unser Winterdienst sorgt für sichere Eingänge, Parkplätze und Wege – professionell, zuverlässig und auch nachts im Einsatz, damit Ihre Liegenschaft jederzeit zugänglich bleibt.", image: IMG + "hauswartung-heizung.jpg", features: ["Schneeräumung", "Salz- und Splittstreuung", "24/7 Pikettdienst", "Vertragsservice"], inclusive: ["Schneeräumung von Eingängen und Gehwegen", "Räumung von Parkplätzen und Zufahrten", "Salz- und Splittstreuung gegen Glatteis", "Pikettdienst auch nachts und an Feiertagen", "Einsatzdokumentation pro Räumung", "Saisonvertrag mit fixen Konditionen"] },
-  { slug: "gartenunterhalt", title: "Gartenunterhalt", category: "hauswartung", short: "Pflege von Grünflächen, Bäumen und Hecken – das ganze Jahr über.", description: "Vom Rasenmähen über Heckenschnitt bis zur Baumpflege – wir halten Ihre Aussenanlagen das ganze Jahr in Bestform. Unsere ausgebildeten Gärtner kennen die optimalen Zeitpunkte für jede Pflegemassnahme.", image: IMG + "placeholder.svg", features: ["Rasenpflege", "Heckenschnitt", "Baumpflege", "Bepflanzung", "Herbstlaubentfernung"], inclusive: ["Regelmässiges Rasenmähen und Vertikutieren", "Heckenschnitt nach Saison und Vorgabe", "Baumpflege und fachgerechter Rückschnitt", "Bepflanzung von Beeten und Rabatten", "Herbstlaubentfernung und Entsorgung", "Wässerung und Düngung nach Bedarf"] },
-  { slug: "gebaeudeunterhalt", title: "Gebäudeunterhalt", category: "hauswartung", short: "Laufende Pflege und Wartung Ihrer Immobilie – innen wie aussen.", description: "Ihre Liegenschaft verdient kontinuierliche Aufmerksamkeit. Wir kümmern uns um kleine Reparaturen, Kontrollgänge, Materialbestellungen und alle organisatorischen Aufgaben rund um den Gebäudeunterhalt – damit der Wert Ihrer Immobilie erhalten bleibt.", image: IMG + "fassade-hgc.jpg", features: ["Kontrollgänge", "Kleinreparaturen", "Mängelmanagement", "Hausordnung", "Materialverwaltung"], inclusive: ["Regelmässige Kontrollgänge in der Liegenschaft", "Ausführung von Kleinreparaturen", "Erfassung und Nachverfolgung von Mängeln", "Durchsetzung der Hausordnung", "Material- und Lagerverwaltung", "Ansprechpartner für Mieter und Eigentümer"] },
-  { slug: "gewerbereinigung", title: "Gewerbereinigung", category: "reinigung", short: "Professionelle Reinigung für Büros, Praxen und Gewerbeflächen.", description: "Saubere Arbeitsplätze steigern Produktivität und hinterlassen einen positiven Eindruck bei Kunden. Wir reinigen Ihre Geschäftsräume diskret und ausserhalb Ihrer Geschäftszeiten – nach individuell vereinbartem Plan.", image: IMG + "gewerbe-reinigung.jpg", features: ["Büroreinigung", "Praxisreinigung", "Industriereinigung", "Verkaufsflächen", "Sanitärbereiche"], inclusive: ["Büro- und Arbeitsplatzreinigung", "Sanitäranlagen und Küchenbereiche", "Boden-, Oberflächen- und Staubwischen", "Abfallentsorgung und Recycling", "Empfangs- und Konferenzräume", "Individuelle Reinigungspläne nach Bedarf"] },
-  { slug: "treppenhausreinigung", title: "Treppenhausreinigung", category: "reinigung", short: "Regelmässige Reinigung gemeinschaftlicher Bereiche in Wohnliegenschaften.", description: "Ein gepflegtes Treppenhaus ist die Visitenkarte jeder Wohnliegenschaft. Wir reinigen Treppen, Lift, Eingangsbereich und Briefkastenanlage in vereinbartem Rhythmus – diskret und gründlich.", image: IMG + "treppenreinigung.jpg", features: ["Wöchentliche Reinigung", "Eingangsbereich", "Liftanlage", "Geländerpflege"], inclusive: ["Treppenstufen und Podeste feucht reinigen", "Geländer und Handläufe desinfizieren", "Lift innen und Tasten reinigen", "Eingangsbereich und Briefkastenanlage", "Spinnweben und Staub entfernen", "Fenster und Glasflächen im Treppenhaus"] },
-  { slug: "fensterreinigung", title: "Fensterreinigung", category: "reinigung", short: "Streifenfreie Reinigung innen und aussen, in jeder Höhe.", description: "Klare Sicht und mehr Tageslicht: Unsere Fensterreinigung umfasst Scheiben, Rahmen und Fensterbänke – innen wie aussen. Auch in grosser Höhe arbeiten wir sicher und professionell.", image: IMG + "fenster-innen.jpg", features: ["Innen & Aussen", "Rahmen & Fensterbänke", "Hochreinigung", "Storenreinigung"], inclusive: ["Streifenfreie Reinigung der Glasflächen", "Reinigung von Fensterrahmen und Fensterbänken", "Storen, Lamellen und Rollläden", "Hochreinigung bis 14m mit Teleskopstange", "Reinigung mit reinem Osmosewasser", "Glasdächer und Wintergärten"] },
-  { slug: "spezialreinigung", title: "Spezialreinigung", category: "reinigung", short: "Anspruchsvolle Reinigungsaufgaben mit Profi-Geräten und Erfahrung.", description: "Wo Standardreinigung nicht ausreicht, kommen wir ins Spiel. Brand- und Wasserschäden, Graffiti-Entfernung, Teppich-Tiefenreinigung oder hygienische Spezialfälle – wir haben die richtige Methode für jede Herausforderung.", image: IMG + "spezialreinigung-wc.jpg", features: ["Brand- & Wasserschäden", "Graffiti-Entfernung", "Teppich-Tiefenreinigung", "Desinfektion"], inclusive: ["Brand- und Russschadensanierung", "Wasserschaden-Trocknung und -Reinigung", "Graffiti- und Tag-Entfernung", "Teppich- und Polster-Tiefenreinigung", "Hygienische Desinfektion nach Standard", "Geruchsneutralisation mit Ozonbehandlung"] },
-  { slug: "umzugsreinigung", title: "Umzugsreinigung", category: "reinigung", short: "Wohnungsabnahme-Reinigung mit Garantie – stressfrei umziehen.", description: "Damit Ihre Wohnungsübergabe reibungslos verläuft, übernehmen wir die komplette Endreinigung. Wir reinigen jede Ecke gemäss Übergabeprotokoll – mit Abnahmegarantie. So sparen Sie Zeit und Nerven beim Umzug.", image: IMG + "kueche-reinigung.jpg", features: ["Abnahmegarantie", "Küche & Bad", "Backofen & Cerankochfeld", "Fenster & Storen"], inclusive: ["Komplette Wohnungsreinigung gemäss Übergabeprotokoll", "Küche inkl. Backofen, Steamer und Kühlschrank", "Badezimmer inkl. Entkalkung und Fugen", "Fenster, Storen und Fensterbänke", "Böden, Wände, Türen und Sockelleisten", "Abnahmegarantie – wir reinigen nach bis Übergabe ok"] },
-  { slug: "baureinigung", title: "Baureinigung", category: "reinigung", short: "Grob-, Fein- und Endreinigung nach Bauarbeiten und Renovationen.", description: "Nach Bauabschluss räumen wir auf: Wir entfernen Baustaub, Mörtelreste und Kleberückstände – damit Ihr Objekt bezugsbereit übergeben werden kann. Vom Rohbau bis zur Endabnahme.", image: IMG + "fassade-hgc.jpg", features: ["Grobreinigung", "Bauendreinigung", "Bauschlussreinigung", "Glasreinigung nach Bau"], inclusive: ["Grobreinigung nach Bauabschluss", "Entfernung von Mörtel-, Putz- und Kleberückständen", "Bauendreinigung aller Oberflächen und Böden", "Glasreinigung inkl. Schutzfolien entfernen", "Sanitär- und Küchenanlagen bezugsbereit", "Bauschlussreinigung vor Abnahme"] },
-  { slug: "fassadenreinigung", title: "Fassadenreinigung", category: "reinigung", short: "Schonende Reinigung von Fassaden, Putz, Klinker und Glas.", description: "Eine saubere Fassade wertet jedes Gebäude auf. Mit modernen Verfahren entfernen wir Algen, Schmutz und Verschmutzungen materialschonend – von Putz und Klinker bis zu Glas- und Metallfassaden.", image: IMG + "fassade-glas.jpg", features: ["Algenentfernung", "Hochdruckreinigung", "Glasfassaden", "Imprägnierung"], inclusive: ["Algen- und Moosentfernung von Putz und Klinker", "Schonende Hochdruck- und Niederdruckreinigung", "Reinigung von Glas- und Metallfassaden", "Behandlung gegen Wiederbefall (optional)", "Imprägnierung zur Werterhaltung", "Arbeiten mit Hebebühne oder Gerüst sicher und sauber"] },
-  { slug: "dachrinnenreinigung", title: "Dachrinnenreinigung", category: "reinigung", short: "Reinigung von Dachrinnen und Fallrohren mit modernster SkyVac-Technik.", description: "Verstopfte Dachrinnen führen zu Wasserschäden. Mit dem SkyVac-System reinigen wir Ihre Dachrinnen vom Boden aus – ohne Gerüst, ohne Risiko und mit Videodokumentation für Ihre Sicherheit.", image: IMG + "dachrinne-skyvac.jpg", features: ["SkyVac-Hochleistungssauger", "Bis 14m Arbeitshöhe", "Kameradokumentation", "Ohne Gerüst"], inclusive: ["Reinigung mit SkyVac-Hochleistungssauger", "Reinigung bis 14m Höhe vom Boden aus", "Live-Kamerakontrolle während der Arbeit", "Videodokumentation als Nachweis", "Entfernung von Laub, Moos und Schlamm", "Funktionscheck der Fallrohre"] },
-  { slug: "glasreinigung", title: "Glasreinigung", category: "reinigung", short: "Streifenfreie Reinigung von Glasflächen jeder Art und Grösse.", description: "Glas verdient besondere Pflege. Ob Schaufenster, Glasdach, Wintergarten oder Spiegel – wir reinigen alle Glasflächen streifenfrei und materialschonend, auch in schwer zugänglichen Bereichen.", image: IMG + "fenster-reinigung.jpg", features: ["Schaufenster", "Glasdächer", "Wintergärten", "Reines Osmosewasser"], inclusive: ["Schaufenster innen und aussen", "Glasdächer und Lichtbänder", "Wintergärten und Glasfassaden", "Spiegel und Glastüren", "Glasgeländer und Trennwände", "Reinigung mit reinem Osmosewasser"] },
-  { slug: "homeservice", title: "Homeservice", category: "reinigung", short: "Regelmässige Haushaltsreinigung mit festen Bezugspersonen.", description: "Unser Homeservice bringt Profi-Qualität in Ihren privaten Haushalt. Sie erhalten dieselbe Reinigungskraft jede Woche – diskret, zuverlässig und massgeschneidert auf Ihre Wünsche.", image: IMG + "kueche-reinigung.jpg", features: ["Feste Bezugsperson", "Flexible Termine", "Wäscheservice", "Bügelservice"], inclusive: ["Wohnungsreinigung in vereinbartem Rhythmus", "Küche, Bad und Wohnräume", "Wäsche waschen und bügeln (optional)", "Fensterreinigung auf Wunsch", "Diskrete Schlüsselverwaltung", "Feste Bezugsperson jede Woche"] },
+export const services: Service[] = [
+  {
+    slug: "gewerbereinigung",
+    title: "Gewerbereinigung",
+    category: "reinigung",
+    short: "Büros, Praxen, Verkaufs- und Industrieflächen.",
+    description:
+      "Wir reinigen Ihre Geschäftsräume nach einem festen Plan und auf Wunsch ausserhalb Ihrer Betriebszeiten. In Produktions- und Lagerhallen arbeiten wir mit Scheuersaugmaschinen und Einscheibenmaschinen.",
+    image: IMG + "gewerbe-reinigung.jpg",
+    imageAlt: "Zwei Mitarbeiter reinigen den Boden einer Industriehalle mit Einscheibenmaschine und Sauger",
+    scope: [
+      "Büro- und Arbeitsplatzreinigung",
+      "Sanitäranlagen und Küchen",
+      "Böden und Oberflächen",
+      "Empfang und Sitzungszimmer",
+      "Abfallentsorgung und Recycling",
+      "Reinigungsplan nach Ihrem Bedarf",
+    ],
+  },
+  {
+    slug: "treppenhausreinigung",
+    title: "Treppenhausreinigung",
+    category: "reinigung",
+    short: "Allgemeine Bereiche in Wohnliegenschaften, im festen Rhythmus.",
+    description:
+      "Treppen, Lift, Eingang und Briefkastenanlage reinigen wir im vereinbarten Rhythmus. Die Verwaltung hat für alle Liegenschaften dieselbe Ansprechperson.",
+    image: IMG + "treppenreinigung.jpg",
+    imageAlt: "Mitarbeiterin reinigt das Geländer in einem Treppenhaus",
+    scope: [
+      "Treppenstufen und Podeste feucht reinigen",
+      "Geländer und Handläufe",
+      "Lift innen, inklusive Bedientasten",
+      "Eingangsbereich und Briefkastenanlage",
+      "Spinnweben und Staub entfernen",
+      "Fenster und Glasflächen im Treppenhaus",
+    ],
+  },
+  {
+    slug: "fensterreinigung",
+    title: "Fensterreinigung",
+    category: "reinigung",
+    short: "Scheiben, Rahmen und Storen, innen und aussen.",
+    description:
+      "Wir reinigen Scheiben, Rahmen und Fensterbänke innen und aussen. Für höher gelegene Fenster arbeiten wir mit Teleskopstangen und Osmosewasser oder mit der Hebebühne.",
+    image: IMG + "fenster-innen.jpg",
+    imageAlt: "Mitarbeiterin reinigt ein Wohnungsfenster von innen",
+    scope: [
+      "Glasflächen innen und aussen",
+      "Fensterrahmen und Fensterbänke",
+      "Storen, Lamellen und Rollläden",
+      "Hochreinigung bis 14 m mit Teleskopstange",
+      "Reinigung mit Osmosewasser",
+      "Glasdächer und Wintergärten",
+    ],
+  },
+  {
+    slug: "glasreinigung",
+    title: "Glasreinigung",
+    category: "reinigung",
+    short: "Schaufenster, Glasdächer und Glasfassaden.",
+    description:
+      "Schaufenster, Glasdächer, Wintergärten und Trennwände: Wir reinigen Glasflächen jeder Grösse, auch an schwer zugänglichen Stellen.",
+    image: IMG + "fenster-reinigung.jpg",
+    imageAlt: "Mitarbeiter reinigt eine grosse Fensterfront von der Hebebühne aus",
+    scope: [
+      "Schaufenster innen und aussen",
+      "Glasdächer und Lichtbänder",
+      "Wintergärten und Glasfassaden",
+      "Spiegel und Glastüren",
+      "Glasgeländer und Trennwände",
+      "Reinigung mit Osmosewasser",
+    ],
+  },
+  {
+    slug: "fassadenreinigung",
+    title: "Fassadenreinigung",
+    category: "reinigung",
+    short: "Putz, Klinker, Metall und Glas materialschonend reinigen.",
+    description:
+      "Algen, Moos und Schmutz setzen jeder Fassade zu. Wir reinigen Putz, Klinker, Metall und Glas mit dem Verfahren, das zum Material passt, und imprägnieren auf Wunsch.",
+    image: IMG + "fassade-hgc.jpg",
+    imageAlt: "Mitarbeiter reinigt die Fassade eines Gewerbebaus mit der Teleskopstange, daneben der BeFi-Lieferwagen",
+    scope: [
+      "Algen und Moos entfernen",
+      "Hoch- und Niederdruckreinigung",
+      "Glas- und Metallfassaden",
+      "Behandlung gegen Wiederbefall (optional)",
+      "Imprägnierung",
+      "Arbeiten mit Hebebühne oder Gerüst",
+    ],
+  },
+  {
+    slug: "dachrinnenreinigung",
+    title: "Dachrinnenreinigung",
+    category: "reinigung",
+    short: "Mit dem SkyVac vom Boden aus, ohne Gerüst.",
+    description:
+      "Verstopfte Dachrinnen führen zu Wasserschäden. Mit dem SkyVac saugen wir Rinnen und Fallrohre vom Boden aus frei. Eine Kamera am Saugrohr zeigt, ob alles sauber ist. Die Aufnahmen erhalten Sie als Nachweis.",
+    image: IMG + "dachrinne-skyvac.jpg",
+    imageAlt: "Saugrohr des SkyVac in einer Dachrinne voller Laub",
+    scope: [
+      "Reinigung mit dem SkyVac-Sauger",
+      "Arbeitshöhe bis 14 m vom Boden aus",
+      "Kamerakontrolle während der Arbeit",
+      "Videodokumentation als Nachweis",
+      "Laub, Moos und Schlamm entfernen",
+      "Fallrohre prüfen",
+    ],
+  },
+  {
+    slug: "baureinigung",
+    title: "Baureinigung",
+    category: "reinigung",
+    short: "Grob-, Fein- und Endreinigung nach Bau und Umbau.",
+    description:
+      "Nach Bauarbeiten und Renovationen entfernen wir Staub, Mörtelreste und Kleberückstände, damit das Objekt bezugsbereit übergeben werden kann.",
+    scope: [
+      "Grobreinigung nach Bauabschluss",
+      "Mörtel-, Putz- und Kleberückstände entfernen",
+      "Endreinigung aller Oberflächen und Böden",
+      "Glasreinigung, Schutzfolien entfernen",
+      "Sanitär und Küche bezugsbereit",
+      "Schlussreinigung vor der Abnahme",
+    ],
+  },
+  {
+    slug: "umzugsreinigung",
+    title: "Umzugsreinigung",
+    category: "reinigung",
+    short: "Endreinigung mit Abnahmegarantie.",
+    description:
+      "Wir übernehmen die Endreinigung Ihrer Wohnung gemäss Übergabeprotokoll. Beanstandet die Verwaltung bei der Abnahme etwas, reinigen wir nach.",
+    image: IMG + "kueche-reinigung.jpg",
+    imageAlt: "Mitarbeiterin reinigt den Backofen einer Küche",
+    scope: [
+      "Ganze Wohnung gemäss Übergabeprotokoll",
+      "Küche mit Backofen, Steamer und Kühlschrank",
+      "Bad, inklusive Entkalken und Fugen",
+      "Fenster, Storen und Fensterbänke",
+      "Böden, Türen und Sockelleisten",
+      "Abnahmegarantie",
+    ],
+  },
+  {
+    slug: "spezialreinigung",
+    title: "Spezialreinigung",
+    category: "reinigung",
+    short: "Wenn die normale Reinigung nicht reicht.",
+    description:
+      "Wasser- und Brandschäden, Graffiti, stark verschmutzte Teppiche oder Räume, die desinfiziert werden müssen: Für solche Aufträge bringen wir die passenden Maschinen und Mittel mit.",
+    image: IMG + "spezialreinigung-wc.jpg",
+    imageAlt: "Zwei Mitarbeitende reinigen eine Sanitäranlage, im Vordergrund eine Einscheibenmaschine",
+    scope: [
+      "Reinigung nach Brand- und Russschäden",
+      "Trocknung und Reinigung nach Wasserschäden",
+      "Graffiti entfernen",
+      "Tiefenreinigung von Teppichen und Polstern",
+      "Desinfektion",
+      "Geruchsneutralisation",
+    ],
+  },
+  {
+    slug: "homeservice",
+    title: "Homeservice",
+    category: "reinigung",
+    short: "Regelmässige Reinigung im Privathaushalt.",
+    description:
+      "Für Privathaushalte kommt jede Woche dieselbe Person zu Ihnen. Sie bestimmen, was gemacht wird, auf Wunsch auch Wäsche und Bügeln.",
+    image: IMG + "fenster-innen.jpg",
+    imageAlt: "Mitarbeiterin reinigt ein Wohnungsfenster von innen",
+    scope: [
+      "Reinigung im vereinbarten Rhythmus",
+      "Küche, Bad und Wohnräume",
+      "Waschen und Bügeln (optional)",
+      "Fensterreinigung auf Wunsch",
+      "Sorgfältige Schlüsselverwaltung",
+      "Dieselbe Bezugsperson",
+    ],
+  },
+  {
+    slug: "gebaeudeunterhalt",
+    title: "Gebäudeunterhalt",
+    category: "hauswartung",
+    short: "Kontrollgänge, Kleinreparaturen und Mängelmeldungen.",
+    description:
+      "Unsere Hauswarte machen regelmässige Kontrollgänge, erledigen Kleinreparaturen und melden Mängel, bevor daraus Schäden werden. Für Mieter und Eigentümer sind sie die Ansprechperson vor Ort.",
+    image: IMG + "hauswartung-technik.jpg",
+    imageAlt: "Hauswart erfasst Zählerstände im Technikraum auf dem Tablet",
+    scope: [
+      "Regelmässige Kontrollgänge",
+      "Kleinreparaturen",
+      "Mängel erfassen und nachverfolgen",
+      "Hausordnung durchsetzen",
+      "Material- und Lagerverwaltung",
+      "Ansprechperson für Mieter und Eigentümer",
+    ],
+  },
+  {
+    slug: "technischer-dienst",
+    title: "Technischer Dienst",
+    category: "hauswartung",
+    short: "Unterhalt von Heizung, Lüftung und Sanitär.",
+    description:
+      "Wir kontrollieren und warten die technischen Anlagen Ihrer Liegenschaft, koordinieren Fachfirmen und dokumentieren jede Arbeit.",
+    image: IMG + "hauswartung-heizung.jpg",
+    imageAlt: "Hauswart kontrolliert die Heizungsanlage im Keller",
+    scope: [
+      "Wartung von Heizungs- und Lüftungsanlagen",
+      "Kontrolle der Sanitärinstallationen",
+      "Koordination und Begleitung von Fachfirmen",
+      "Dokumentation aller Wartungsarbeiten",
+      "Pikett bei Störungen",
+    ],
+  },
+  {
+    slug: "gartenunterhalt",
+    title: "Gartenunterhalt",
+    category: "hauswartung",
+    short: "Rasen, Hecken, Bäume und Rabatten durchs ganze Jahr.",
+    description:
+      "Rasen mähen, Hecken schneiden, Bäume pflegen, Rabatten bepflanzen, im Herbst das Laub entfernen: Wir halten die Umgebung Ihrer Liegenschaft das ganze Jahr in Ordnung.",
+    image: IMG + "garten-heckenschnitt.jpg",
+    imageAlt: "Mitarbeiter schneidet eine Hecke vor einem Wohnhaus",
+    scope: [
+      "Rasen mähen und vertikutieren",
+      "Heckenschnitt",
+      "Baumpflege und Rückschnitt",
+      "Beete und Rabatten bepflanzen",
+      "Laub entfernen und entsorgen",
+      "Wässern und Düngen nach Bedarf",
+    ],
+  },
+  {
+    slug: "winterdienst",
+    title: "Winterdienst",
+    category: "hauswartung",
+    short: "Schneeräumung und Glatteisbekämpfung im Pikett.",
+    description:
+      "Bei Schnee und Glatteis räumen und streuen wir Eingänge, Wege, Zufahrten und Parkplätze, auch nachts und an Feiertagen. Jeder Einsatz wird rapportiert.",
+    scope: [
+      "Eingänge und Gehwege räumen",
+      "Parkplätze und Zufahrten räumen",
+      "Salz und Splitt streuen",
+      "Pikett auch nachts und an Feiertagen",
+      "Rapport pro Einsatz",
+      "Saisonvertrag mit fixen Konditionen",
+    ],
+  },
 ];
 
-export const steps: ProcessStep[] = [
-  { icon: "Phone", title: "Erstgespräch", description: "Sie schildern uns Ihre Situation. Wir hören zu, stellen die richtigen Fragen und vereinbaren einen unverbindlichen Termin vor Ort.", duration: "Schritt 1" },
-  { icon: "ClipboardList", title: "Analyse & Offerte", description: "Bestandsaufnahme Ihrer Liegenschaft, transparente Festpreis-Offerte und ein konkreter Leistungsplan – schriftlich und nachvollziehbar.", duration: "Schritt 2" },
-  { icon: "Rocket", title: "Strukturierter Start", description: "Sie erhalten ein festes Team, einen persönlichen Ansprechpartner und ein dokumentiertes Übergabeprotokoll. Klare Verantwortlichkeiten ab Tag eins.", duration: "Schritt 3" },
-  { icon: "ShieldCheck", title: "Laufende Betreuung", description: "Regelmässige Qualitätskontrollen, dokumentierte Einsätze und kurze Wege bei Anpassungen. Sie bleiben informiert – ohne ständig nachfragen zu müssen.", duration: "Schritt 4" },
+export const getServiceBySlug = (slug: string | undefined): Service | undefined =>
+  services.find((s) => s.slug === slug);
+
+export const getServicesByCategory = (category: ServiceCategory): Service[] =>
+  services.filter((s) => s.category === category);
+
+/** Home: the three areas with direct links to the most requested services. */
+export const areas: {
+  title: string;
+  text: string;
+  image: string;
+  imageAlt: string;
+  links: { label: string; to: string }[];
+  all: { label: string; to: string };
+}[] = [
+  {
+    title: "Reinigung",
+    text: "Unterhalts-, Fenster-, Bau- und Spezialreinigung für Wohnhäuser, Büros, Praxen und Industriebetriebe.",
+    image: IMG + "treppenreinigung.jpg",
+    imageAlt: "Mitarbeiterin reinigt das Geländer in einem Treppenhaus",
+    links: [
+      { label: "Gewerbereinigung", to: "/dienstleistungen/gewerbereinigung" },
+      { label: "Treppenhausreinigung", to: "/dienstleistungen/treppenhausreinigung" },
+      { label: "Fensterreinigung", to: "/dienstleistungen/fensterreinigung" },
+    ],
+    all: { label: "Alle Reinigungsleistungen", to: "/dienstleistungen#reinigung" },
+  },
+  {
+    title: "Hauswartung und Technik",
+    text: "Kontrollgänge, Kleinreparaturen und Unterhalt der Haustechnik. Wir sind vor Ort, wenn die Verwaltung es nicht sein kann.",
+    image: IMG + "hauswartung-technik.jpg",
+    imageAlt: "Hauswart erfasst Zählerstände im Technikraum auf dem Tablet",
+    links: [
+      { label: "Gebäudeunterhalt", to: "/dienstleistungen/gebaeudeunterhalt" },
+      { label: "Technischer Dienst", to: "/dienstleistungen/technischer-dienst" },
+      { label: "Dachrinnenreinigung", to: "/dienstleistungen/dachrinnenreinigung" },
+    ],
+    all: { label: "Alle Hauswartungsleistungen", to: "/dienstleistungen#hauswartung" },
+  },
+  {
+    title: "Umgebung und Winterdienst",
+    text: "Rasen, Hecken, Bäume und Rabatten im Sommer, Schneeräumung und Streudienst im Winter.",
+    image: IMG + "garten-rasenmaehen.jpg",
+    imageAlt: "Mitarbeiter mäht mit dem Aufsitzmäher den Rasen vor einem Gewerbebau",
+    links: [
+      { label: "Gartenunterhalt", to: "/dienstleistungen/gartenunterhalt" },
+      { label: "Winterdienst", to: "/dienstleistungen/winterdienst" },
+      { label: "Fassadenreinigung", to: "/dienstleistungen/fassadenreinigung" },
+    ],
+    all: { label: "Offerte anfragen", to: "/kontakt" },
+  },
 ];
 
-export const guarantees: Guarantee[] = [
-  { icon: "Timer", value: "24h", label: "Reaktionszeit", description: "Rückmeldung auf Anfragen innerhalb eines Werktages." },
-  { icon: "Lock", value: "100%", label: "Festpreis-Garantie", description: "Was wir offerieren, gilt – keine versteckten Kosten." },
-  { icon: "Award", value: "CH", label: "Schweizer Standard", description: "Geschultes Personal, faire Löhne, dokumentierte Abläufe." },
+export const promises: TitledText[] = [
+  {
+    title: "Eine Ansprechperson",
+    text: "Reinigung, Hauswartung und Garten laufen über denselben Kontakt. Sie haben einen Vertrag und eine Rechnung.",
+  },
+  {
+    title: "Kurze Wege",
+    text: "Unser Sitz ist in Winterthur. Wenn etwas nicht stimmt, sind wir rasch bei Ihnen vor Ort.",
+  },
+  {
+    title: "Kontrollierte Arbeit",
+    text: "Jeder Einsatz wird dokumentiert. Unsere Teamleiterinnen und Teamleiter kontrollieren regelmässig vor Ort.",
+  },
+  {
+    title: "Verbindliche Offerten",
+    text: "Sie erhalten eine schriftliche Offerte mit klarem Leistungsbeschrieb. Was offeriert ist, gilt.",
+  },
 ];
 
-export const testimonials: Testimonial[] = [
-  { quote: "BeFi kümmert sich um unsere 12 Liegenschaften. Die Hauswartung ist einwandfrei und die Kommunikation vorbildlich. Wir sind sehr zufrieden.", name: "Thomas Müller", role: "Immobilienverwaltung" },
-  { quote: "Die regelmässige Büroreinigung ist top – unser Team fühlt sich wohl und wir können uns voll auf unser Geschäft konzentrieren.", name: "Sarah Keller", role: "Geschäftsführerin KMU" },
-  { quote: "Wir setzen auf BeFi für unsere Industrieanlage. Pünktlich, professionell und sehr flexibel bei Sondereinsätzen. Absolute Empfehlung!", name: "Marco Bernasconi", role: "Facility Manager" },
-  { quote: "Die Umzugsreinigung war perfekt. Wohnungsabnahme ohne Beanstandung. Absolut empfehlenswert für jeden Umzug!", name: "Andrea Hofmann", role: "Privatkundin" },
-  { quote: "Winterdienst und Gartenpflege das ganze Jahr – BeFi macht einfach alles richtig. Sehr zuverlässig und immer erreichbar.", name: "Peter Zimmermann", role: "Liegenschaftsbesitzer" },
-  { quote: "Für unsere Arztpraxis brauchen wir höchste Hygienestandards. BeFi liefert konstant hervorragende Qualität. Sehr professionell.", name: "Claudia Weber", role: "Praxismanagerin" },
+export const steps: TitledText[] = [
+  { title: "Anfrage", text: "Sie rufen an oder schreiben uns. Wir melden uns innert 24 Stunden bei Ihnen." },
+  {
+    title: "Besichtigung",
+    text: "Wir schauen uns die Liegenschaft an und klären mit Ihnen Umfang und Rhythmus der Arbeiten.",
+  },
+  { title: "Offerte", text: "Sie erhalten eine schriftliche Offerte mit Leistungsbeschrieb und Preis." },
+  {
+    title: "Start und Betreuung",
+    text: "Ein festes Team übernimmt. Ihre Ansprechperson bleibt dieselbe, die Qualität kontrollieren wir laufend.",
+  },
 ];
 
 export const faqs: Faq[] = [
-  { question: "Welche Reinigungsleistungen bietet BeFi an?", answer: "Wir bieten Unterhalts-, Grund-, Spezial-, Fenster-, Fassaden-, Bau- und Industriereinigung sowie Umzugs- und Dachrinnenreinigung mit modernster SkyVac-Technik." },
-  { question: "In welchen Regionen ist BeFi tätig?", answer: "Unser Hauptsitz ist in Winterthur. Wir bedienen Kunden in Winterthur, Zürich und der gesamten Deutschschweiz – von Privathaushalten bis zu grossen Industrieanlagen." },
-  { question: "Können Leistungen individuell kombiniert werden?", answer: "Absolut! Wir erstellen massgeschneiderte Servicepakete nach Ihren spezifischen Anforderungen. Ob nur Reinigung oder ein Komplettpaket – wir passen uns an." },
-  { question: "Wie schnell kann BeFi einen Auftrag starten?", answer: "Nach einer kostenlosen Bedarfsanalyse können wir oft innerhalb weniger Tage mit der Arbeit beginnen. Bei dringenden Anfragen sind auch kurzfristige Einsätze möglich." },
+  {
+    question: "Welche Reinigungsarbeiten übernimmt BeFi?",
+    answer:
+      "Unterhalts-, Fenster-, Glas-, Fassaden-, Bau-, Umzugs- und Spezialreinigung sowie die Dachrinnenreinigung mit dem SkyVac. Wir arbeiten für Wohnliegenschaften, Gewerbe- und Industriebetriebe und für Privathaushalte.",
+  },
+  {
+    question: "In welchem Gebiet sind Sie tätig?",
+    answer:
+      "Unser Sitz ist in Winterthur. Wir arbeiten in der Stadt und der Region Winterthur, im Raum Zürich und auf Anfrage in der übrigen Deutschschweiz.",
+  },
+  {
+    question: "Kann ich Leistungen kombinieren?",
+    answer:
+      "Ja. Viele Kunden beziehen Reinigung, Hauswartung und Gartenunterhalt gemeinsam, andere nur eine einzelne Leistung. Die Offerte richtet sich nach Ihrem Bedarf.",
+  },
+  {
+    question: "Wie schnell können Sie starten?",
+    answer:
+      "Nach der Besichtigung erhalten Sie die Offerte in der Regel innert weniger Tage. Für dringende Einsätze finden wir meist kurzfristig eine Lösung. Rufen Sie uns an.",
+  },
 ];
 
-export const milestones: Milestone[] = [
-  { year: "2011", title: "Gründung in Winterthur", description: "Fisnik Dauti gründet BeFi mit dem Anspruch, Facility Services persönlich und verlässlich zu denken." },
-  { year: "2015", title: "Ausbau Reinigung & Hauswartung", description: "Erweiterung zum Komplettanbieter – Reinigung, Hauswartung und Gartenpflege aus einer Hand." },
-  { year: "2019", title: "SkyVac & moderne Technik", description: "Investition in Dachrinnenreinigung vom Boden aus und dokumentierte Qualitätskontrollen." },
-  { year: "2024", title: "Über 1'000 betreute Objekte", description: "Mehr als 500 Kunden und ein eingespieltes Team von über 50 Mitarbeitenden." },
+/** From „Über uns" on befi-fs.ch, shortened. */
+export const principles: TitledText[] = [
+  {
+    title: "Kundennähe",
+    text: "Wir kennen den lokalen Markt und die Liegenschaften, die wir betreuen. Darum können wir auf einzelne Objekte eingehen, statt ein Standardpaket zu liefern.",
+  },
+  {
+    title: "Ausbildung",
+    text: "Unsere Mitarbeitenden sind für ihre Arbeit ausgebildet und werden regelmässig geschult.",
+  },
+  {
+    title: "Transparenz",
+    text: "Vertrauen entsteht, wenn alles offen auf dem Tisch liegt: was wir tun, wann wir es tun und was es kostet.",
+  },
+  {
+    title: "Umwelt",
+    text: "Bei Reinigungsmitteln gilt für uns: so wenig wie möglich, so viel wie nötig. Dazu gehören die richtige Auswahl der Mittel und die fachgerechte Entsorgung.",
+  },
 ];
 
-// Anzeige-Reihenfolge der Team-Gruppen (von der Aufsicht bis zum Einsatz vor Ort).
-export const teamGroups: string[] = [
-  "Verwaltungsrat",
-  "Geschäftsführung",
-  "Backoffice",
-  "Teamleiter",
-  "Aussendienst",
+export const organisation: TitledText[] = [
+  { title: "Geschäftsführung", text: "Fisnik Dauti" },
+  { title: "Backoffice", text: "Offerten, Verträge, Disposition und Rechnungen" },
+  { title: "Teamleitung", text: "Einsatzleitung und Qualitätskontrolle für Reinigung und Hauswartung" },
+  { title: "Aussendienst", text: "Reinigungsteams, Hauswarte und Gärtner" },
 ];
 
-export const team: TeamMember[] = [
-  // Personenfotos folgen später (image-Feld pro Eintrag).
-  { name: "Fisnik Dauti", role: "Geschäftsführer", group: "Geschäftsführung" },
-  { name: "Verwaltungsrat", role: "Strategie & Aufsicht", group: "Verwaltungsrat" },
-  { name: "Administration", role: "Offerten, Verträge & Rechnungen", group: "Backoffice" },
-  { name: "Kundenbetreuung", role: "Ansprechpartner & Disposition", group: "Backoffice" },
-  { name: "Teamleitung Reinigung", role: "Einsatzleitung & Qualität", group: "Teamleiter" },
-  { name: "Teamleitung Hauswartung", role: "Einsatzleitung & Qualität", group: "Teamleiter" },
-  { name: "Reinigungsteam", role: "Unterhalts- & Spezialreinigung", group: "Aussendienst" },
-  { name: "Hauswartung", role: "Technik, Garten & Winterdienst", group: "Aussendienst" },
+export const clientTypes: TitledText[] = [
+  {
+    title: "Immobilienverwaltungen",
+    text: "Wohn- und Geschäftsliegenschaften, einzeln oder als ganzes Portfolio. Wir rapportieren so, wie Ihre Bewirtschaftung es braucht.",
+  },
+  {
+    title: "Gewerbe und Industrie",
+    text: "Büros, Praxen, Verkaufsflächen, Werkstätten und Produktionshallen. Wir richten uns nach Ihren Betriebszeiten.",
+  },
+  {
+    title: "Privatpersonen",
+    text: "Einfamilienhäuser, Stockwerkeigentum und Haushalte: von der Umzugsreinigung bis zum regelmässigen Homeservice.",
+  },
 ];
 
+export const gallery: Photo[] = [
+  {
+    src: IMG + "fassade-hgc.jpg",
+    alt: "Mitarbeiter reinigt die Fassade eines Gewerbebaus mit der Teleskopstange, daneben der BeFi-Lieferwagen",
+    caption: "Fassadenreinigung an einem Gewerbebau",
+  },
+  {
+    src: IMG + "gewerbe-reinigung.jpg",
+    alt: "Zwei Mitarbeiter reinigen den Boden einer Industriehalle mit Einscheibenmaschine und Sauger",
+    caption: "Bodenreinigung in einer Industriehalle",
+  },
+  {
+    src: IMG + "garten-rasenmaehen.jpg",
+    alt: "Mitarbeiter mäht mit dem Aufsitzmäher den Rasen",
+    caption: "Rasenpflege mit dem Aufsitzmäher",
+  },
+  {
+    src: IMG + "hauswartung-heizung.jpg",
+    alt: "Hauswart kontrolliert die Heizungsanlage im Keller",
+    caption: "Kontrolle der Heizungsanlage",
+  },
+  {
+    src: IMG + "treppenreinigung.jpg",
+    alt: "Mitarbeiterin reinigt das Geländer in einem Treppenhaus",
+    caption: "Treppenhausreinigung im Mehrfamilienhaus",
+  },
+  {
+    src: IMG + "garten-heckenschnitt.jpg",
+    alt: "Mitarbeiter schneidet eine Hecke vor einem Wohnhaus",
+    caption: "Heckenschnitt in einer Wohnsiedlung",
+  },
+];
+
+/** Open positions as advertised on befi-fs.ch. */
 export const jobs: Job[] = [
-  { title: "Reinigungskraft Unterhalt", type: "Teilzeit / Vollzeit", location: "Winterthur", description: "Für die laufende Unterhaltsreinigung von Wohn- und Geschäftsliegenschaften." },
-  { title: "Hauswart / Allrounder", type: "Vollzeit", location: "Winterthur & Umgebung", description: "Technische Betreuung, Kleinreparaturen und Gartenpflege für betreute Liegenschaften." },
-  { title: "Mitarbeiter Spezialreinigung", type: "Vollzeit", location: "Deutschschweiz", description: "Fassaden-, Glas- und Dachrinnenreinigung mit modernem Gerät – auch auf Montage." },
-  { title: "Gärtner / Grünpflege", type: "Saison / Vollzeit", location: "Winterthur", description: "Rasen-, Hecken- und Baumpflege für gepflegte Aussenanlagen das ganze Jahr." },
-  { title: "Mitarbeiter Winterdienst", type: "Saison", location: "Winterthur", description: "Pikett-Einsätze für Schneeräumung und Eisbekämpfung in der Wintersaison." },
+  {
+    title: "Hauswart/in",
+    workload: "100 %",
+    location: "Winterthur",
+    description:
+      "Sie betreuen unsere Liegenschaften in Winterthur: Reinigung und Unterhalt der Innen- und Aussenanlagen, Überwachung der technischen Anlagen, kleinere Reparaturen, Winterdienst und Umgebungspflege. Sie sind Ansprechperson für Mieter und koordinieren Fachfirmen. Sie bringen handwerkliches Geschick und Organisationstalent mit und arbeiten gerne selbständig.",
+  },
+  {
+    title: "Gärtner/in",
+    workload: "100 %",
+    location: "Winterthur",
+    description:
+      "Sie pflegen Gärten, Grünanlagen und Aussenbereiche: Rasen mähen, Sträucher und Bäume schneiden, jäten, pflanzen. Erfahrung im Fahren mit Anhänger ist Voraussetzung.",
+  },
+  {
+    title: "Reinigungsmitarbeiter/in",
+    workload: "Nach Absprache",
+    location: "Winterthur und Umgebung",
+    description:
+      "Für unsere Kunden in der Stadt Winterthur und Umgebung. Idealerweise haben Sie Erfahrung in der Gebäudereinigung und sind bei den Arbeitszeiten flexibel.",
+  },
 ];
 
-export const perks: IconCard[] = [
-  { icon: "MapPin", title: "Regional & kurze Wege", description: "Einsätze in Winterthur und Umgebung – keine langen Anfahrten." },
-  { icon: "Award", title: "Faire Anstellung", description: "Schweizer Löhne, geregelte Arbeitszeiten und gute Ausrüstung." },
-  { icon: "Users", title: "Eingespieltes Team", description: "Festes Team, persönliche Führung, echtes Miteinander." },
-  { icon: "Rocket", title: "Entwicklung", description: "Schulungen und Aufstiegschancen zum Teamleiter." },
+/** BeFi Soft: functions of the platform. */
+export const softFeatures: TitledText[] = [
+  {
+    title: "Einsatzplanung",
+    text: "Wiederkehrende Aufgaben und einmalige Aufträge sind im Kalender geplant und den Teams zugeteilt.",
+  },
+  {
+    title: "App für die Teams",
+    text: "Mitarbeitende sehen ihre Einsätze auf dem Smartphone, haken Aufgaben ab und erfassen ihre Zeit. Das funktioniert auch im Keller ohne Empfang.",
+  },
+  {
+    title: "Qualitätskontrollen",
+    text: "Teamleiter prüfen Objekte anhand fester Prüfpunkte. Das Ergebnis liegt als Bericht vor.",
+  },
+  {
+    title: "Tickets",
+    text: "Mängel und Zusatzaufträge werden als Ticket erfasst, zugeteilt und bis zum Abschluss nachverfolgt.",
+  },
+  {
+    title: "Einblick für Verwaltungen und Eigentümer",
+    text: "Sie sehen online, was in Ihren Liegenschaften geplant ist und was erledigt wurde.",
+  },
 ];
-
-export const clientTypes: IconCard[] = [
-  { icon: "Building2", title: "Immobilienverwaltungen", description: "Ganze Portfolios an Wohn- und Geschäftsliegenschaften." },
-  { icon: "Briefcase", title: "KMU & Gewerbe", description: "Büros, Praxen, Verkaufsflächen und Industrieanlagen." },
-  { icon: "Home", title: "Privateigentümer", description: "Einfamilienhäuser, Stockwerkeigentum und Privathaushalte." },
-];
-
-export const referenceProjects: ReferenceProject[] = [
-  { title: "Wohnportfolio Winterthur", scope: "12 Liegenschaften", services: ["Hauswartung", "Treppenhausreinigung", "Winterdienst"], image: IMG + "treppenreinigung.jpg" },
-  { title: "Industrieanlage Region Zürich", scope: "Gewerbe", services: ["Industriereinigung", "Sonderreinigung"], image: IMG + "gewerbe-reinigung.jpg" },
-  { title: "Geschäftshaus mit Glasfassade", scope: "Gewerbe", services: ["Fassadenreinigung", "Glasreinigung"], image: IMG + "fassade-glas.jpg" },
-  { title: "Arztpraxis & Bürozentrum", scope: "Praxis / KMU", services: ["Praxisreinigung", "Unterhaltsreinigung"], image: IMG + "fenster-innen.jpg" },
-];
-
-export const befiSoft: BefiSoft = {
-  tagline: "Facility Management, digital im Griff",
-  intro: "BeFi Soft ist unsere digitale Plattform für Einsatzplanung, Qualitätskontrolle und transparente Rapportierung. Sie sehen jederzeit, was wann erledigt wurde – mit Fotonachweis und Online-Zugang.",
-  features: [
-    { icon: "ClipboardList", title: "Einsatzplanung", description: "Touren, Teams und wiederkehrende Aufträge übersichtlich geplant und disponiert." },
-    { icon: "ShieldCheck", title: "Qualitätskontrolle", description: "Checklisten und dokumentierte Kontrollen mit Fotonachweis pro Einsatz." },
-    { icon: "Eye", title: "Kundenportal", description: "Transparenter Online-Zugang zu Einsätzen, Rapporten und Dokumenten." },
-    { icon: "Timer", title: "Rapport & Abrechnung", description: "Digitale Leistungserfassung – nachvollziehbar von der Stunde bis zur Rechnung." },
-  ],
-};
-
-export const getServiceBySlug = (slug: string | undefined): Service | undefined =>
-  allServices.find((s) => s.slug === slug);
-
-export const getServicesByCategory = (category: ServiceCategory): Service[] =>
-  allServices.filter((s) => s.category === category);

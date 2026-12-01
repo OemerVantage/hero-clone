@@ -1,83 +1,92 @@
-// BeFi v2 — shared Footer (petrol surface). Ported from Contact.jsx.
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail } from "lucide-react";
-import { contact } from "@/v2/data/befi";
-import { Logo } from "@/v2/components/Logo";
-import { wrapIn } from "@/v2/components/primitives";
+import { cn } from "@/lib/utils";
+import { smallCls, wrap } from "@/v2/components/primitives";
+import { company } from "@/v2/data/befi";
 
-// Same order as the header navigation.
-const NAV_LINKS: [string, string][] = [
-  ["Home", "/"],
-  ["Dienstleistungen", "/dienstleistungen"],
-  ["Über uns", "/ueber-uns"],
-  ["BeFi Soft", "/befi-soft"],
-  ["Referenzen", "/referenzen"],
-  ["Karriere", "/karriere"],
-  ["Kontakt", "/kontakt"],
-];
-
-const SERVICE_LINKS: [string, string][] = [
-  ["Hauswartung & Technik", "/dienstleistungen#hauswartung"],
-  ["Reinigung & Unterhalt", "/dienstleistungen#reinigung"],
+const SERVICES: [string, string][] = [
+  ["Reinigung", "/dienstleistungen#reinigung"],
+  ["Hauswartung und Technik", "/dienstleistungen#hauswartung"],
   ["Gartenunterhalt", "/dienstleistungen/gartenunterhalt"],
   ["Winterdienst", "/dienstleistungen/winterdienst"],
+  ["Dachrinnenreinigung", "/dienstleistungen/dachrinnenreinigung"],
 ];
 
-const headCls = "mb-4 mt-0 text-[14px] font-semibold uppercase tracking-[0.04em] text-white";
-const linkCls = "text-[14px] text-white/70 no-underline transition-colors hover:text-white";
+const COMPANY: [string, string][] = [
+  ["Über uns", "/ueber-uns"],
+  ["Referenzen", "/referenzen"],
+  ["BeFi Soft", "/befi-soft"],
+  ["Karriere", "/karriere"],
+  ["Kontakt", "/kontakt"],
+  ["Impressum", "/impressum"],
+];
+
+const headCls = "mb-4 text-[0.9375rem] font-semibold text-white";
+const linkCls = "text-white/75 no-underline hover:text-white hover:underline";
 
 export function Footer() {
   return (
-    <footer className="bg-befi-footer-bg py-[clamp(48px,4vw,64px)] text-white">
-      <div className={wrapIn}>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-10">
-          <div className="flex flex-col gap-4">
-            <Logo dark className="h-16" />
-            <p className="m-0 text-[14px] leading-[1.6] text-white/70">
-              Ihr Partner für professionelles Facility Management in der Region Winterthur. Qualität,
-              Zuverlässigkeit und Kundenzufriedenheit seit über 15 Jahren.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h4 className={headCls}>Navigation</h4>
-            {NAV_LINKS.map(([label, to]) => (
-              <Link key={label} to={to} className={linkCls}>
-                {label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h4 className={headCls}>Dienstleistungen</h4>
-            {SERVICE_LINKS.map(([label, to]) => (
-              <Link key={label} to={to} className={linkCls}>
-                {label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h4 className={headCls}>Kontakt</h4>
-            <div className="flex gap-3 text-[14px] text-white/70">
-              <MapPin size={16} className="mt-0.5 shrink-0" />
-              <span className="whitespace-pre-line">{contact.address.replace(", ", "\n")}</span>
-            </div>
-            <a href={contact.phoneHref} className="flex items-center gap-3 text-[14px] text-white/70 no-underline hover:text-white">
-              <Phone size={16} className="shrink-0" />
-              <span>{contact.phone}</span>
-            </a>
-            <a href={contact.emailHref} className="flex items-center gap-3 text-[14px] text-white/70 no-underline hover:text-white">
-              <Mail size={16} className="shrink-0" />
-              <span>{contact.email}</span>
-            </a>
-          </div>
+    <footer className={cn(smallCls, "bg-navy-deep text-white/75")}>
+      <div className={cn(wrap, "grid gap-x-12 gap-y-10 py-[clamp(48px,6vw,72px)] sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]")}>
+        <div>
+          <Link to="/" aria-label="BeFi Facility Services AG, zur Startseite">
+            <img src="/images/befi-logo-white.png" alt="BeFi Facility Services AG" width={270} height={256} loading="lazy" className="h-[68px] w-auto" />
+          </Link>
+          <p className="mt-5 max-w-[30ch]">Reinigung, Hauswartung und Gartenunterhalt für Liegenschaften in Winterthur und Umgebung.</p>
         </div>
 
-        <div className="mt-12 border-t border-white/20 pt-7 text-center">
-          <p className="m-0 text-[14px] text-white/50">
-            © {new Date().getFullYear()} BeFi Facility Services AG. Alle Rechte vorbehalten.
+        <div>
+          <h2 className={headCls}>Kontakt</h2>
+          <address className="not-italic">
+            {company.name}
+            <br />
+            {company.street}
+            <br />
+            {company.city}
+          </address>
+          <p className="mt-3">
+            <a href={company.phoneHref} className={linkCls}>
+              {company.phone}
+            </a>
+            <br />
+            <a href={company.emailHref} className={linkCls}>
+              {company.email}
+            </a>
           </p>
+        </div>
+
+        <div>
+          <h2 className={headCls}>Dienstleistungen</h2>
+          <ul className="space-y-2">
+            {SERVICES.map(([label, to]) => (
+              <li key={to}>
+                <Link to={to} className={linkCls}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 className={headCls}>Unternehmen</h2>
+          <ul className="space-y-2">
+            {COMPANY.map(([label, to]) => (
+              <li key={to}>
+                <Link to={to} className={linkCls}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className={cn(wrap, "flex flex-wrap justify-between gap-x-8 gap-y-1 py-5 text-[0.875rem] text-white/60")}>
+          <span>
+            © {new Date().getFullYear()} {company.name}
+          </span>
+          <span>UID {company.uid}</span>
         </div>
       </div>
     </footer>

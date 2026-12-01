@@ -1,88 +1,55 @@
-// BeFi v2 — Dienstleistungen (overview, grouped by category).
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Header } from "@/v2/components/Header";
-import { Footer } from "@/v2/components/Footer";
-import { V2Page } from "@/v2/components/V2Page";
-import {
-  CardGrid,
-  CtaBand,
-  PageHero,
-  Section,
-  SubHead,
-  TagList,
-  cardCls,
-  cardTextCls,
-} from "@/v2/components/primitives";
-import {
-  categories,
-  getServicesByCategory,
-  type Service,
-  type ServiceCategory,
-} from "@/v2/data/befi";
+import { Page } from "@/v2/components/Page";
+import { ContactBand, PageHeader, Photo, Section, h2Cls, h3Cls, smallCls } from "@/v2/components/primitives";
+import { categories, getServicesByCategory, type ServiceCategory } from "@/v2/data/befi";
 
-export function ServiceGridCard({ s }: { s: Service }) {
+function Category({ id }: { id: ServiceCategory }) {
+  const cat = categories[id];
   return (
-    <Link
-      to={`/dienstleistungen/${s.slug}`}
-      className={cn(
-        cardCls,
-        "group flex flex-col overflow-hidden no-underline transition-all duration-500 ease-befi hover:-translate-y-1 hover:shadow-befi-xl",
-      )}
-    >
-      <div className="relative aspect-[16/10] overflow-hidden">
-        <img
-          src={s.image}
-          alt={s.title}
-          className="h-full w-full object-cover transition-transform duration-700 ease-befi group-hover:scale-105"
-        />
-        <span className="absolute right-5 top-5 inline-flex h-11 w-11 translate-y-1 items-center justify-center rounded-full bg-befi-brand text-white opacity-0 transition-all duration-300 ease-befi group-hover:translate-y-0 group-hover:opacity-100">
-          <ArrowUpRight size={18} />
-        </span>
+    <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <h2 className={h2Cls}>{cat.label}</h2>
+        <p className="mt-5 max-w-[44ch]">{cat.description}</p>
+        <Photo src={cat.image} alt={cat.imageAlt} ratio="aspect-[4/3]" className="mt-8 max-lg:hidden" />
       </div>
-      <div className="flex flex-1 flex-col p-7">
-        <h3 className="mb-2 mt-0 text-[20px] font-semibold tracking-[-0.01em] text-befi-ink">{s.title}</h3>
-        <p className={cn(cardTextCls, "mb-6 flex-1")}>{s.short}</p>
-        <TagList items={s.features.slice(0, 3)} />
-      </div>
-    </Link>
-  );
-}
-
-function CategoryBlock({ catKey }: { catKey: ServiceCategory }) {
-  const cat = categories[catKey];
-  return (
-    <>
-      <SubHead label={cat.short} title={cat.label} text={cat.description} />
-      <CardGrid min={280}>
-        {getServicesByCategory(catKey).map((s) => (
-          <ServiceGridCard key={s.slug} s={s} />
+      <ul className="border-t border-ink/80">
+        {getServicesByCategory(id).map((s) => (
+          <li key={s.slug} className="border-b border-line">
+            <Link
+              to={`/dienstleistungen/${s.slug}`}
+              className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 py-5 no-underline"
+            >
+              <span>
+                <span className={cn(h3Cls, "block text-ink group-hover:text-navy")}>{s.title}</span>
+                <span className={cn(smallCls, "mt-1 block text-body")}>{s.short}</span>
+              </span>
+              <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-navy">
+                →
+              </span>
+            </Link>
+          </li>
         ))}
-      </CardGrid>
-    </>
+      </ul>
+    </div>
   );
 }
 
 export default function Dienstleistungen() {
   return (
-    <V2Page>
-      <Header active="dienstleistungen" />
-      <PageHero
-        trail={[{ label: "Home", href: "/" }, { label: "Dienstleistungen" }]}
-        eyebrow="Unsere Leistungen"
-        title="Umfassende Facility Services"
-        titleMuted="aus einer Hand."
-        lead="Reinigung, Hauswartung und Gartenpflege – für Verwaltungen, KMU und Privateigentümer in Winterthur und der Deutschschweiz."
+    <Page title="Dienstleistungen">
+      <PageHeader
+        trail={[{ label: "Startseite", href: "/" }, { label: "Dienstleistungen" }]}
+        title="Dienstleistungen"
+        lead="Reinigung, Hauswartung und Gartenunterhalt für Wohn- und Geschäftsliegenschaften. Sie können einzelne Leistungen beziehen oder alles zusammen."
       />
-      <Section id="hauswartung">
-        <CategoryBlock catKey="hauswartung" />
+      <Section id="reinigung">
+        <Category id="reinigung" />
       </Section>
-      <Section id="reinigung" tone="sunk">
-        <CategoryBlock catKey="reinigung" />
+      <Section id="hauswartung" tone="mist">
+        <Category id="hauswartung" />
       </Section>
-      <CtaBand />
-      <Footer />
-    </V2Page>
+      <ContactBand />
+    </Page>
   );
 }

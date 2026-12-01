@@ -1,131 +1,88 @@
-// BeFi v2 — BeFi Soft (product page · concept). Ported from BefiSoft.jsx.
-import { ClipboardList, ShieldCheck, Timer, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Header } from "@/v2/components/Header";
-import { Footer } from "@/v2/components/Footer";
-import { V2Page } from "@/v2/components/V2Page";
-import {
-  Button,
-  CardGrid,
-  CtaBand,
-  IconCard,
-  PageHero,
-  Section,
-  SectionHead,
-  SubHead,
-  cardCls,
-} from "@/v2/components/primitives";
-import { befiSoft } from "@/v2/data/befi";
+import { Page } from "@/v2/components/Page";
+import { ContactBand, PageHeader, RuledList, Section, Split, h2Cls, leadCls, smallCls } from "@/v2/components/primitives";
+import { softFeatures } from "@/v2/data/befi";
 
-function Bar({ label, pct, color }: { label: string; pct: number; color: string }) {
-  return (
-    <div className="mb-3">
-      <div className="mb-1.5 flex justify-between text-[12px] text-befi-muted">
-        <span>{label}</span>
-        <span className="font-semibold text-befi-ink">{pct}%</span>
-      </div>
-      <div className="h-2 rounded-full bg-befi-surface">
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: color }} />
-      </div>
-    </div>
-  );
-}
-
-const statusRows: { title: string; Icon: LucideIcon; color: string; ref: number }[] = [
-  { title: "Erledigt", Icon: ShieldCheck, color: "var(--befi-accent)", ref: 42 },
-  { title: "Geplant", Icon: ClipboardList, color: "var(--befi-brand)", ref: 17 },
-  { title: "Rapport offen", Icon: Timer, color: "var(--befi-muted-fg)", ref: 63 },
+const exampleDay: { time: string; task: string; status: "Erledigt" | "In Arbeit" | "Geplant" }[] = [
+  { time: "07.30", task: "Treppenhausreinigung Haus A und B", status: "Erledigt" },
+  { time: "09.15", task: "Kontrollgang Heizung und Tiefgarage", status: "Erledigt" },
+  { time: "10.40", task: "Rasen mähen, Umgebung", status: "In Arbeit" },
+  { time: "13.00", task: "Fensterreinigung Eingangsbereich", status: "Geplant" },
+  { time: "15.30", task: "Ticket: Leuchte im Veloraum ersetzen", status: "Geplant" },
 ];
 
-function SoftMock() {
+const statusCls: Record<(typeof exampleDay)[number]["status"], string> = {
+  Erledigt: "text-teal",
+  "In Arbeit": "text-ink",
+  Geplant: "text-muted",
+};
+
+/** Illustration of a daily plan as it appears in BeFi Soft. Sample data. */
+function ExampleDay() {
   return (
-    <div className={cn(cardCls, "overflow-hidden shadow-befi-xl")}>
-      <div className="flex items-center gap-2 border-b border-befi-border bg-befi-surface-30 px-[18px] py-3">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#e0564f]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#e8b84b]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-befi-accent" />
-        <span className="ml-2.5 text-[13px] font-semibold text-befi-muted">BeFi Soft · Dashboard</span>
-      </div>
-      <div className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-4 p-[18px]">
-        <div className="flex flex-col gap-3.5">
-          <div className="rounded-[16px] bg-befi-brand p-[18px] text-white">
-            <p className="mb-0.5 mt-0 text-[12px] text-white/70">Heute geplant</p>
-            <p className="m-0 text-[26px] font-semibold">24 Einsätze</p>
-          </div>
-          <div className="rounded-[16px] border border-befi-border bg-befi-surface-30 p-[18px]">
-            <p className="mb-3.5 mt-0 text-[13px] font-semibold text-befi-ink">Qualitätskontrolle</p>
-            <Bar label="Treppenhausreinigung" pct={96} color="var(--befi-brand)" />
-            <Bar label="Unterhalt Bürohaus" pct={88} color="var(--befi-brand)" />
-            <Bar label="Winterdienst Pikett" pct={100} color="var(--befi-accent)" />
-          </div>
+    <figure>
+      <div className="rounded-[3px] border border-line bg-white">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-6 py-4">
+          <p className="font-semibold text-ink">Musterstrasse 12, Winterthur</p>
+          <p className={cn(smallCls, "text-muted")}>Dienstag · Team Hauswartung</p>
         </div>
-        <div className="flex flex-col gap-2.5">
-          {statusRows.map(({ title, Icon, color, ref }) => (
-            <div
-              key={title}
-              className="flex items-center gap-3 rounded-[14px] border border-befi-border bg-befi-surface-30 px-3.5 py-3"
+        <ol>
+          {exampleDay.map((row) => (
+            <li
+              key={row.time}
+              className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-0.5 border-b border-line px-6 py-3.5 last:border-b-0 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]"
             >
-              <span
-                className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-befi-border bg-white"
-                style={{ color }}
-              >
-                <Icon size={16} />
-              </span>
-              <div>
-                <p className="m-0 text-[13px] font-semibold text-befi-ink">{title}</p>
-                <p className="m-0 text-[12px] text-befi-muted">Liegenschaft #{ref}</p>
-              </div>
-            </div>
+              <span className={cn(smallCls, "tabular-nums text-muted")}>{row.time}</span>
+              <span className="text-ink">{row.task}</span>
+              <span className={cn(smallCls, "font-medium max-sm:col-start-2", statusCls[row.status])}>{row.status}</span>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
-    </div>
+      <figcaption className={cn(smallCls, "mt-2.5 text-muted")}>
+        Beispiel eines Tagesplans, wie ihn Team und Verwaltung sehen (Musterdaten).
+      </figcaption>
+    </figure>
   );
 }
 
 export default function BefiSoft() {
   return (
-    <V2Page>
-      <Header active="befi-soft" />
-      <PageHero
-        trail={[{ label: "Home", href: "/" }, { label: "BeFi Soft" }]}
-        eyebrow="BeFi Soft"
-        title="Facility Management,"
-        titleMuted="digital im Griff."
-        lead={befiSoft.intro}
+    <Page title="BeFi Soft">
+      <PageHeader
+        trail={[{ label: "Startseite", href: "/" }, { label: "BeFi Soft" }]}
+        title="BeFi Soft"
+        lead="Unsere eigene Software für Einsatzplanung, Rapporte und Qualitätskontrolle. Damit ist jederzeit klar, was in einer Liegenschaft geplant ist und was erledigt wurde."
       />
 
       <Section>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-center gap-[clamp(32px,4vw,64px)]">
+        <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>
-            <SubHead
-              label={befiSoft.tagline}
-              title="Transparenz vom Auftrag bis zur Rechnung"
-              text="Jeder Einsatz wird geplant, dokumentiert und nachvollziehbar abgerechnet – mit Fotonachweis und transparentem Online-Zugang für unsere Kunden."
-            />
-            <Button to="/kontakt" size="lg">
-              Demo anfragen
-            </Button>
+            <h2 className={h2Cls}>Jeder Einsatz ist nachvollziehbar</h2>
+            <p className={cn(leadCls, "mt-6 text-ink")}>
+              Wir haben BeFi Soft für unseren eigenen Betrieb entwickelt, weil Zettel und Tabellen bei vielen
+              Liegenschaften nicht mehr reichen.
+            </p>
+            <p className="mt-5">
+              Jede Aufgabe ist einer Liegenschaft, einem Tag und einem Team zugeteilt. Die Mitarbeitenden haken sie
+              in der App ab und erfassen ihre Zeit. Im Büro und bei der Verwaltung ist der Stand sofort sichtbar.
+            </p>
           </div>
-          <SoftMock />
+          <ExampleDay />
         </div>
       </Section>
 
-      <Section tone="sunk">
-        <SectionHead eyebrow="Funktionen" title="Alles, was BeFi" titleMuted="digital begleitet." />
-        <CardGrid>
-          {befiSoft.features.map((ft) => (
-            <IconCard key={ft.title} icon={ft.icon} title={ft.title} description={ft.description} />
-          ))}
-        </CardGrid>
+      <Section tone="mist">
+        <Split title="Was BeFi Soft kann">
+          <RuledList items={softFeatures} />
+        </Split>
       </Section>
 
-      <CtaBand
-        title="Neugierig auf BeFi Soft?"
-        text="Vereinbaren Sie eine unverbindliche Demo – wir zeigen Ihnen die Plattform live."
-        primary={{ label: "Demo anfragen", href: "/kontakt" }}
+      <ContactBand
+        title="Möchten Sie BeFi Soft sehen?"
+        text="Wir zeigen Ihnen an einem Beispiel, wie Planung und Rapporte für Ihre Liegenschaften aussehen würden."
+        action={{ label: "Vorführung anfragen", to: "/kontakt" }}
       />
-      <Footer />
-    </V2Page>
+    </Page>
   );
 }

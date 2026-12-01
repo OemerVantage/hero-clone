@@ -1,480 +1,298 @@
-// BeFi v2 — shared building blocks. Every page and home section is composed from these,
-// so headings, cards, stats and buttons look identical site-wide.
+// Shared building blocks of the BeFi website: type scale, buttons, sections, lists.
 import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Phone, Star } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getIcon, type IconName } from "@/v2/lib/icons";
-import { contact } from "@/v2/data/befi";
+import { company, type Fact, type TitledText } from "@/v2/data/befi";
 
-/** Content container — the one width used everywhere (header, sections, footer). */
-export const wrapIn = "mx-auto w-full max-w-[1400px] px-[clamp(16px,4vw,80px)]";
+export const wrap = "mx-auto w-full max-w-page px-5 sm:px-8";
 
-/* ── Type scale ─────────────────────────────────────────────────────────── */
+export const h1Cls = "text-[clamp(2.1rem,1.35rem+3.1vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.015em]";
+export const h2Cls = "text-[clamp(1.65rem,1.3rem+1.4vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.01em]";
+export const h3Cls = "text-[1.125rem] font-semibold leading-[1.3]";
+export const leadCls = "text-[clamp(1.1rem,1.02rem+0.35vw,1.25rem)] leading-[1.55] text-body";
+export const smallCls = "text-[0.9375rem] leading-[1.55]";
 
-/** Section title (h2). */
-export const titleCls =
-  "m-0 text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-befi-ink";
-/** Sub title one level below (in-section h2/h3). */
-export const subTitleCls =
-  "m-0 text-[clamp(1.5rem,1.25rem+1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.01em] text-befi-ink";
-/** Lead paragraph under a title. */
-export const leadCls = "m-0 max-w-[600px] text-lg font-light leading-[1.6] text-befi-muted";
-/** Running text inside a section. */
-export const bodyCls = "m-0 text-base font-light leading-[1.7] text-befi-muted";
-/** Card title / text. */
-export const cardTitleCls = "m-0 text-[18px] font-semibold leading-[1.25] text-befi-ink";
-export const cardTextCls = "m-0 text-[15px] font-light leading-[1.6] text-befi-muted";
+/* ── Links and buttons ──────────────────────────────────────────────────── */
 
-/* ── Surfaces ───────────────────────────────────────────────────────────── */
+type ButtonVariant = "solid" | "outline" | "light";
 
-/** Standard card: one radius, one border, white. Add padding via `cardPad`. */
-export const cardCls = "rounded-[24px] border border-befi-border bg-befi-white";
-export const cardPad = "p-7";
-/** Large media / panels (photos, CTA band, tinted panels). */
-export const panelRadius = "rounded-[28px]";
+const buttonBase =
+  "inline-flex h-12 items-center justify-center gap-2 rounded-[3px] px-6 text-[1rem] font-medium no-underline transition-colors";
+const buttonVariants: Record<ButtonVariant, string> = {
+  solid: "bg-navy text-white hover:bg-navy-deep",
+  outline: "border border-ink/25 text-ink hover:border-ink",
+  light: "bg-white text-navy hover:bg-mist",
+};
 
-/* ── Labels ─────────────────────────────────────────────────────────────── */
-
-/** Pill above a section title — always with dot. */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-befi-border bg-befi-surface px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.08em] text-befi-ink">
-      <span className="h-1.5 w-1.5 rounded-full bg-befi-brand" />
-      {children}
-    </span>
-  );
+export function buttonCls(variant: ButtonVariant = "solid", className?: string) {
+  return cn(buttonBase, buttonVariants[variant], className);
 }
 
-/** Small inline dot label (category, group, "Das ist inklusive" …). */
-export function Label({ children, onDark }: { children: ReactNode; onDark?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em]",
-        onDark ? "text-white/70" : "text-befi-brand",
-      )}
-    >
-      <span className={cn("h-1.5 w-1.5 rounded-full", onDark ? "bg-befi-accent" : "bg-befi-brand")} />
-      {children}
-    </span>
-  );
-}
-
-/** Feature pill. */
-export function Tag({ children }: { children: ReactNode }) {
-  return (
-    <li className="rounded-full border border-befi-border bg-befi-surface px-3 py-1 text-[13px] text-befi-ink">
-      {children}
-    </li>
-  );
-}
-
-export function TagList({ items }: { items: string[] }) {
-  return (
-    <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-      {items.map((t) => (
-        <Tag key={t}>{t}</Tag>
-      ))}
-    </ul>
-  );
-}
-
-/** Round icon chip that inverts to brand on hover (or when `active`). */
-export function Chip({
-  name,
-  size = 48,
-  active,
-}: {
-  name: IconName;
-  size?: number;
-  active?: boolean;
-}) {
-  const Icon = getIcon(name);
-  return (
-    <span
-      style={{ width: size, height: size }}
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full border transition-all duration-300 ease-befi",
-        active
-          ? "border-befi-brand bg-befi-brand text-white"
-          : "border-befi-border bg-befi-white text-befi-brand hover:border-befi-brand hover:bg-befi-brand hover:text-white",
-      )}
-    >
-      <Icon size={Math.round(size * 0.42)} />
-    </span>
-  );
-}
-
-/* ── Buttons ────────────────────────────────────────────────────────────── */
-
-type BtnVariant = "primary" | "light" | "ghost-light";
-type BtnSize = "md" | "lg";
-
-export function buttonCls(variant: BtnVariant = "primary", size: BtnSize = "md", arrow = true) {
-  return cn(
-    "inline-flex items-center justify-center gap-2.5 rounded-full font-medium no-underline transition-opacity hover:opacity-90",
-    size === "md" ? "h-11 text-[14px]" : "h-[52px] text-[15px]",
-    arrow ? (size === "md" ? "pl-5 pr-1.5" : "pl-6 pr-2") : size === "md" ? "px-5" : "px-6",
-    variant === "primary" && "bg-befi-brand text-white",
-    variant === "light" && "bg-white text-befi-ink",
-    variant === "ghost-light" && "border border-white/30 text-white",
-  );
-}
-
-function ArrowDot({ variant, size }: { variant: BtnVariant; size: BtnSize }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full",
-        size === "md" ? "h-8 w-8" : "h-9 w-9",
-        variant === "light" ? "bg-befi-brand text-white" : "bg-white text-befi-brand",
-      )}
-    >
-      <ArrowUpRight size={size === "md" ? 15 : 16} />
-    </span>
-  );
-}
-
-/** One button: internal link (`to`) or external/tel/mail link (`href`). */
 export function Button({
   to,
   href,
-  children,
-  variant = "primary",
-  size = "md",
-  arrow = true,
-  icon,
+  variant = "solid",
   className,
   onClick,
+  children,
 }: {
   to?: string;
   href?: string;
-  children: ReactNode;
-  variant?: BtnVariant;
-  size?: BtnSize;
-  arrow?: boolean;
-  icon?: ReactNode;
+  variant?: ButtonVariant;
   className?: string;
   onClick?: () => void;
+  children: ReactNode;
 }) {
-  const cls = cn(buttonCls(variant, size, arrow), className);
-  const inner = (
-    <>
-      {icon}
-      {children}
-      {arrow && <ArrowDot variant={variant} size={size} />}
-    </>
-  );
+  const cls = buttonCls(variant, className);
   return to ? (
     <Link to={to} onClick={onClick} className={cls}>
-      {inner}
+      {children}
     </Link>
   ) : (
     <a href={href} onClick={onClick} className={cls}>
+      {children}
+    </a>
+  );
+}
+
+/** Inline link with arrow, for "weiter zu …" navigation. */
+export function ArrowLink({
+  to,
+  href,
+  onDark,
+  className,
+  children,
+}: {
+  to?: string;
+  href?: string;
+  onDark?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const cls = cn(
+    "group inline-flex items-center gap-2 font-medium underline decoration-1 underline-offset-[5px] transition-colors",
+    onDark
+      ? "text-white decoration-white/40 hover:decoration-white"
+      : "text-navy decoration-navy/30 hover:decoration-navy",
+    className,
+  );
+  const inner = (
+    <>
+      {children}
+      <ArrowRight size={17} strokeWidth={1.75} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
+    </>
+  );
+  return to ? (
+    <Link to={to} className={cls}>
+      {inner}
+    </Link>
+  ) : (
+    <a href={href} className={cls}>
       {inner}
     </a>
   );
 }
 
-/* ── Layout ─────────────────────────────────────────────────────────────── */
+export function PhoneLink({ onDark, className }: { onDark?: boolean; className?: string }) {
+  return (
+    <a
+      href={company.phoneHref}
+      className={cn(
+        "inline-flex items-center gap-2 font-medium no-underline",
+        onDark ? "text-white hover:text-white/80" : "text-ink hover:text-navy",
+        className,
+      )}
+    >
+      <Phone size={17} strokeWidth={1.75} className="shrink-0" />
+      {company.phone}
+    </a>
+  );
+}
+
+/* ── Page structure ─────────────────────────────────────────────────────── */
 
 export interface Crumb {
   label: string;
   href?: string;
 }
 
-export function Breadcrumb({ trail }: { trail: Crumb[] }) {
-  return (
-    <div className="mb-6 flex flex-wrap items-center gap-2 text-[13px] text-befi-muted">
-      {trail.map((t, i) => (
-        <Fragment key={i}>
-          {i > 0 && <span className="opacity-50">/</span>}
-          {t.href ? (
-            <Link to={t.href} className="text-befi-muted no-underline transition-colors hover:text-befi-ink">
-              {t.label}
-            </Link>
-          ) : (
-            <span className="text-befi-ink">{t.label}</span>
-          )}
-        </Fragment>
-      ))}
-    </div>
-  );
-}
-
-/** Title with optional muted second line (never italic). */
-function TwoToneTitle({ title, titleMuted }: { title: ReactNode; titleMuted?: ReactNode }) {
-  return (
-    <>
-      {title}
-      {titleMuted && (
-        <>
-          <br />
-          <span className="text-befi-muted">{titleMuted}</span>
-        </>
-      )}
-    </>
-  );
-}
-
-/** Page header band: breadcrumb + eyebrow + title + lead (below), on brand tint. */
-export function PageHero({
-  eyebrow,
-  title,
-  titleMuted,
-  lead,
+/** Top of every inner page: breadcrumb, title, lead. */
+export function PageHeader({
   trail,
+  title,
+  lead,
+  children,
 }: {
-  eyebrow?: ReactNode;
+  trail: Crumb[];
   title: ReactNode;
-  titleMuted?: ReactNode;
   lead?: ReactNode;
-  trail?: Crumb[];
+  children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-befi-border bg-befi-brand-tint py-[clamp(40px,2rem+4vw,80px)]">
-      <div className={wrapIn}>
-        {trail && <Breadcrumb trail={trail} />}
-        {eyebrow && (
-          <div className="mb-5">
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </div>
-        )}
-        <h1 className="m-0 max-w-[880px] text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.02em] text-befi-ink">
-          <TwoToneTitle title={title} titleMuted={titleMuted} />
-        </h1>
-        {lead && <p className={cn(leadCls, "mt-6")}>{lead}</p>}
+    <header className="border-b border-line">
+      <div className={cn(wrap, "pb-[clamp(40px,5vw,72px)] pt-[clamp(28px,3.5vw,48px)]")}>
+        <nav aria-label="Brotkrumen" className={cn(smallCls, "mb-[clamp(28px,4vw,56px)] flex flex-wrap gap-x-2 text-muted")}>
+          {trail.map((t, i) => (
+            <Fragment key={t.label}>
+              {i > 0 && <span aria-hidden="true">/</span>}
+              {t.href ? (
+                <Link to={t.href} className="no-underline hover:text-ink hover:underline">
+                  {t.label}
+                </Link>
+              ) : (
+                <span className="text-ink">{t.label}</span>
+              )}
+            </Fragment>
+          ))}
+        </nav>
+        <h1 className={cn(h1Cls, "max-w-[20ch]")}>{title}</h1>
+        {lead && <p className={cn(leadCls, "mt-6 max-w-[62ch]")}>{lead}</p>}
+        {children}
       </div>
-    </section>
+    </header>
   );
 }
 
 export function Section({
-  children,
-  tone = "page",
   id,
+  tone = "paper",
+  rule,
   className,
+  children,
 }: {
-  children: ReactNode;
-  tone?: "page" | "tint" | "sunk";
   id?: string;
+  tone?: "paper" | "mist";
+  /** Hairline above the section, for two white sections in a row. */
+  rule?: boolean;
   className?: string;
+  children: ReactNode;
 }) {
-  const bg = tone === "tint" ? "bg-befi-brand-tint" : tone === "sunk" ? "bg-befi-surface" : "";
   return (
-    <section id={id} className={cn("scroll-mt-24 py-[clamp(56px,2.5rem+5vw,112px)]", bg, className)}>
-      <div className={wrapIn}>{children}</div>
+    <section id={id} className={cn("scroll-mt-24", tone === "mist" && "bg-mist", className)}>
+      <div className={wrap}>
+        <div className={cn("py-[clamp(56px,7vw,104px)]", rule && "border-t border-line")}>{children}</div>
+      </div>
     </section>
   );
 }
 
-/** Section head: eyebrow → title (+ muted 2nd line) → lead below. */
-export function SectionHead({
-  eyebrow,
+/** Heading on the left, content on the right. Stacks on small screens. */
+export function Split({
   title,
-  titleMuted,
-  lead,
-  align = "left",
-  className,
+  intro,
+  aside,
+  children,
 }: {
-  eyebrow?: ReactNode;
   title: ReactNode;
-  titleMuted?: ReactNode;
-  lead?: ReactNode;
-  align?: "left" | "center";
-  className?: string;
+  intro?: ReactNode;
+  aside?: ReactNode;
+  children: ReactNode;
 }) {
   return (
-    <div className={cn("mb-12 max-w-[720px]", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && (
-        <div className="mb-5">
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </div>
-      )}
-      <h2 className={titleCls}>
-        <TwoToneTitle title={title} titleMuted={titleMuted} />
-      </h2>
-      {lead && <p className={cn(leadCls, "mt-5", align === "center" && "mx-auto")}>{lead}</p>}
-    </div>
-  );
-}
-
-/** Sub head one level below a section head (optional dot label + title + text). */
-export function SubHead({
-  label,
-  title,
-  text,
-  className,
-}: {
-  label?: ReactNode;
-  title: ReactNode;
-  text?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("mb-8 max-w-[640px]", className)}>
-      {label && (
-        <div className="mb-3">
-          <Label>{label}</Label>
-        </div>
-      )}
-      <h2 className={subTitleCls}>{title}</h2>
-      {text && <p className={cn(bodyCls, "mt-3")}>{text}</p>}
-    </div>
-  );
-}
-
-/* ── Cards ──────────────────────────────────────────────────────────────── */
-
-export function CardGrid({ children, min = 240 }: { children: ReactNode; min?: number }) {
-  return (
-    <div
-      className="grid gap-5"
-      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** Icon card — values, features, client types, perks. */
-export function IconCard({ icon, title, description }: { icon: IconName; title: string; description: string }) {
-  return (
-    <div className={cn(cardCls, cardPad, "flex flex-col")}>
-      <div className="mb-8">
-        <Chip name={icon} />
+    <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div>
+        <h2 className={h2Cls}>{title}</h2>
+        {intro && <p className="mt-5 max-w-[44ch]">{intro}</p>}
+        {aside && <div className="mt-8">{aside}</div>}
       </div>
-      <h3 className={cn(cardTitleCls, "mb-2")}>{title}</h3>
-      <p className={cardTextCls}>{description}</p>
+      <div>{children}</div>
     </div>
   );
 }
 
-const visionMission: { icon: IconName; title: string; description: string }[] = [
-  { icon: "Eye", title: "Unsere Vision", description: "Führend im Schweizer Facility Management mit höchsten Qualitätsstandards und nachhaltigen Methoden." },
-  { icon: "Target", title: "Unsere Mission", description: "Erstklassige Gebäudedienstleistungen durch Innovation, Nachhaltigkeit und persönlichen Service für jedes Objekt." },
-];
+/* ── Lists ──────────────────────────────────────────────────────────────── */
 
-/** Vision + Mission tinted cards (Home „Über uns“ and Über-uns page). */
-export function VisionMission() {
+/** Title left, text right, separated by hairlines. */
+export function RuledList({ items, numbered }: { items: TitledText[]; numbered?: boolean }) {
+  const Tag = numbered ? "ol" : "ul";
   return (
-    <CardGrid min={220}>
-      {visionMission.map((c) => {
-        const Icon = getIcon(c.icon);
-        return (
-          <div key={c.title} className="rounded-[24px] bg-befi-brand-tint p-8">
-            <span className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-befi-brand">
-              <Icon size={24} />
-            </span>
-            <h3 className="mb-2 mt-0 text-[20px] font-semibold text-befi-ink">{c.title}</h3>
-            <p className="m-0 text-base font-light leading-[1.6] text-befi-ink">{c.description}</p>
-          </div>
-        );
-      })}
-    </CardGrid>
-  );
-}
-
-export function TestimonialCard({ quote, name, role }: { quote: string; name: string; role: string }) {
-  return (
-    <div className={cn(cardCls, cardPad, "flex flex-col")}>
-      <div className="mb-4 flex gap-1 text-befi-brand">
-        {Array.from({ length: 5 }).map((_, s) => (
-          <Star key={s} size={16} className="fill-current" />
-        ))}
-      </div>
-      <p className="mb-6 mt-0 flex-1 text-base font-light leading-[1.6] text-befi-ink">„{quote}“</p>
-      <div className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-befi-border bg-befi-surface text-[15px] font-semibold text-befi-brand">
-          {name.charAt(0)}
-        </span>
-        <div>
-          <p className="m-0 text-[14px] font-semibold text-befi-ink">{name}</p>
-          <p className="m-0 text-[14px] text-befi-muted">{role}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** One way to show a key figure. `onDark` for photo/brand backgrounds. */
-export function StatBlock({
-  value,
-  suffix,
-  label,
-  onDark,
-}: {
-  value: string;
-  suffix?: string;
-  label: string;
-  onDark?: boolean;
-}) {
-  return (
-    <div>
-      <div className="flex items-baseline">
-        <span
-          className={cn(
-            "text-[clamp(2rem,1.5rem+2vw,3.25rem)] font-light leading-none tracking-[-0.02em]",
-            onDark ? "text-white" : "text-befi-ink",
-          )}
+    <Tag className="border-t border-ink/80">
+      {items.map((it, i) => (
+        <li
+          key={it.title}
+          className="grid gap-x-8 gap-y-1 border-b border-line py-6 sm:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
         >
-          {value}
-        </span>
-        {suffix && (
-          <span
-            className={cn(
-              "ml-0.5 text-[clamp(1.1rem,0.9rem+1vw,1.75rem)] font-light",
-              onDark ? "text-white" : "text-befi-brand",
-            )}
-          >
-            {suffix}
-          </span>
-        )}
-      </div>
-      <p className={cn("mb-0 mt-2 text-[14px]", onDark ? "text-white/70" : "text-befi-muted")}>{label}</p>
-    </div>
+          <h3 className={cn(h3Cls, "flex gap-4")}>
+            {numbered && <span className="w-5 shrink-0 font-normal tabular-nums text-muted">{i + 1}</span>}
+            {it.title}
+          </h3>
+          <p className={cn(numbered && "max-sm:pl-9")}>{it.text}</p>
+        </li>
+      ))}
+    </Tag>
   );
 }
 
-/* ── CTA band ───────────────────────────────────────────────────────────── */
+export function FactsRow({ items, className }: { items: Fact[]; className?: string }) {
+  return (
+    <dl className={cn("grid grid-cols-2 gap-y-8 lg:grid-cols-4", className)}>
+      {items.map((f) => (
+        <div key={f.label} className="border-l border-line pl-5 pr-4">
+          <dd className="text-[clamp(1.3rem,1.1rem+0.8vw,1.75rem)] font-semibold leading-tight tracking-[-0.01em] text-ink">
+            {f.value}
+          </dd>
+          <dt className={cn(smallCls, "mt-1.5 text-muted")}>{f.label}</dt>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-/** Brand CTA band used at the bottom of inner pages. */
-export function CtaBand({
-  title = "Bereit, Ihre Liegenschaft in gute Hände zu geben?",
-  text = "Fordern Sie eine unverbindliche Offerte an – wir melden uns innerhalb eines Werktages.",
-  primary = { label: "Jetzt anfragen", href: "/kontakt" },
+/** Photo with a plain caption underneath. */
+export function Photo({
+  src,
+  alt,
+  caption,
+  ratio = "aspect-[3/2]",
+  className,
+  eager,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  ratio?: string;
+  className?: string;
+  eager?: boolean;
+}) {
+  return (
+    <figure className={className}>
+      <img
+        src={src}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={cn("w-full rounded-[3px] bg-mist object-cover", ratio)}
+      />
+      {caption && <figcaption className={cn(smallCls, "mt-2.5 text-muted")}>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/* ── Closing band ───────────────────────────────────────────────────────── */
+
+/** Navy band at the end of inner pages: one sentence, button, phone. */
+export function ContactBand({
+  title = "Sollen wir uns Ihre Liegenschaft ansehen?",
+  text = "Wir kommen vorbei und offerieren schriftlich. Auf Ihre Anfrage antworten wir innert 24 Stunden.",
+  action = { label: "Offerte anfragen", to: "/kontakt" },
 }: {
   title?: string;
   text?: string;
-  primary?: { label: string; href: string };
+  action?: { label: string; to?: string; href?: string };
 }) {
   return (
-    <section className="py-[clamp(24px,2vw,40px)]">
-      <div className={wrapIn}>
-        <div
-          className={cn(
-            panelRadius,
-            "flex flex-wrap items-center justify-between gap-8 bg-befi-brand px-[clamp(28px,4vw,72px)] py-[clamp(40px,4vw,72px)] text-white",
-          )}
-        >
-          <div className="max-w-[640px]">
-            <div className="mb-4">
-              <Label onDark>Kontakt aufnehmen</Label>
-            </div>
-            <h2 className="mb-3 mt-0 text-[clamp(1.5rem,1.25rem+1vw,2rem)] font-semibold leading-[1.15] tracking-[-0.01em]">
-              {title}
-            </h2>
-            <p className="m-0 text-lg font-light leading-[1.6] text-white/80">{text}</p>
-          </div>
-          <div className="flex flex-col gap-3">
-            <Button to={primary.href} variant="light" size="lg">
-              {primary.label}
-            </Button>
-            <Button href={contact.phoneHref} variant="ghost-light" size="lg" arrow={false} icon={<Phone size={16} />}>
-              {contact.phone}
-            </Button>
-          </div>
+    <section className="bg-navy text-white">
+      <div className={cn(wrap, "grid items-end gap-x-16 gap-y-8 py-[clamp(48px,6vw,80px)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]")}>
+        <div>
+          <h2 className={cn(h2Cls, "text-white")}>{title}</h2>
+          <p className="mt-4 max-w-[52ch] text-white/80">{text}</p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:justify-end">
+          <Button to={action.to} href={action.href} variant="light">
+            {action.label}
+          </Button>
+          <PhoneLink onDark />
         </div>
       </div>
     </section>

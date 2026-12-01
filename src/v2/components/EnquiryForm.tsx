@@ -1,75 +1,88 @@
-// BeFi v2 — shared enquiry form (underline fields + confirm-on-submit).
-// No real backend (matches handoff): the button shows a 3s confirmation state.
-// Wire real submit logic where marked.
-import { useState, type ChangeEvent, type FormEvent } from "react";
+// Enquiry form. There is no mail backend yet, so submitting hands the enquiry to the
+// visitor's own mail program as a prepared message to info@befi-fs.ch.
+import { useId, useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils";
-import { buttonCls } from "@/v2/components/primitives";
+import { buttonCls, smallCls } from "@/v2/components/primitives";
+import { company } from "@/v2/data/befi";
 
-type Fields = { firstName: string; lastName: string; email: string; phone: string; message: string };
-const EMPTY: Fields = { firstName: "", lastName: "", email: "", phone: "", message: "" };
+const fieldCls =
+  "w-full rounded-[3px] border border-ink/25 bg-white px-3.5 text-[1rem] text-ink outline-none transition-colors placeholder:text-muted/70 hover:border-ink/50 focus:border-navy focus:ring-1 focus:ring-navy";
 
-const inputCls =
-  "h-12 w-full border-b border-befi-border bg-transparent px-1 text-[15px] text-befi-ink outline-none transition-colors placeholder:text-befi-muted focus:border-befi-ink";
-
-export function EnquiryForm({
-  variant = "home",
-  heading,
+function Field({
+  label,
+  name,
+  type = "text",
+  required,
+  autoComplete,
+  className,
 }: {
-  variant?: "home" | "page";
-  heading?: string;
+  label: string;
+  name: string;
+  type?: string;
+  required?: boolean;
+  autoComplete?: string;
+  className?: string;
 }) {
-  const [f, setF] = useState<Fields>(EMPTY);
-  const [sent, setSent] = useState(false);
+  const id = useId();
+  return (
+    <div className={className}>
+      <label htmlFor={id} className={cn(smallCls, "mb-1.5 block font-medium text-ink")}>
+        {label}
+        {!required && <span className="font-normal text-muted"> (optional)</span>}
+      </label>
+      <input id={id} name={name} type={type} required={required} autoComplete={autoComplete} className={cn(fieldCls, "h-12")} />
+    </div>
+  );
+}
 
-  const submit = (e: FormEvent) => {
+export function EnquiryForm({ subject = "Anfrage über die Website", className }: { subject?: string; className?: string }) {
+  const messageId = useId();
+  const [opened, setOpened] = useState(false);
+
+  const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: connect real submit (e.g. API route / email service) here.
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
+    const data = new FormData(e.currentTarget);
+    const value = (key: string) => String(data.get(key) ?? "").trim();
+    const optional = (label: string, key: string) => (value(key) ? [`${label}: ${value(key)}`] : []);
+    const lines = [
+      value("message"),
+      "",
+      `Name: ${value("name")}`,
+      ...optional("Firma / Verwaltung", "organisation"),
+      `E-Mail: ${value("email")}`,
+      ...optional("Telefon", "phone"),
+      ...optional("Ort der Liegenschaft", "place"),
+    ];
+    const query = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = `${company.emailHref}?${query}`;
+    setOpened(true);
   };
 
-  const set = (key: keyof Fields) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setF((prev) => ({ ...prev, [key]: e.target.value }));
-
-  const rows = variant === "page" ? 4 : 3;
-
   return (
-    <form
-      onSubmit={submit}
-      className={cn(
-        "w-full rounded-[24px] bg-white",
-        variant === "page"
-          ? "border border-befi-border p-[clamp(24px,3vw,36px)] shadow-befi-md"
-          : "max-w-[560px] p-[clamp(24px,3vw,32px)] shadow-befi-lg",
+    <form onSubmit={submit} className={cn("grid gap-5 sm:grid-cols-2", className)}>
+      <Field label="Name" name="name" required autoComplete="name" />
+      <Field label="Firma / Verwaltung" name="organisation" autoComplete="organization" />
+      <Field label="E-Mail" name="email" type="email" required autoComplete="email" />
+      <Field label="Telefon" name="phone" type="tel" autoComplete="tel" />
+      <Field label="Ort der Liegenschaft" name="place" className="sm:col-span-2" />
+      <div className="sm:col-span-2">
+        <label htmlFor={messageId} className={cn(smallCls, "mb-1.5 block font-medium text-ink")}>
+          Worum geht es?
+        </label>
+        <textarea id={messageId} name="message" rows={5} required className={cn(fieldCls, "resize-y py-3 leading-[1.55]")} />
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:col-span-2">
+        <button type="submit" className={buttonCls("solid")}>
+          Anfrage senden
+        </button>
+        <p className={cn(smallCls, "text-muted")}>Wir antworten innert 24 Stunden.</p>
+      </div>
+      {opened && (
+        <p role="status" className={cn(smallCls, "border-l-2 border-teal-light pl-4 text-ink sm:col-span-2")}>
+          Ihr E-Mail-Programm öffnet sich mit der vorbereiteten Anfrage. Bitte senden Sie sie dort ab. Falls sich
+          nichts öffnet, erreichen Sie uns unter {company.email} oder {company.phone}.
+        </p>
       )}
-    >
-      {heading && <h2 className="mb-5 mt-0 text-[20px] font-semibold text-befi-ink">{heading}</h2>}
-      <div className="mb-4 grid grid-cols-2 gap-4">
-        <input className={inputCls} name="firstName" placeholder="Vorname" value={f.firstName} onChange={set("firstName")} />
-        <input className={inputCls} name="lastName" placeholder="Nachname" value={f.lastName} onChange={set("lastName")} />
-      </div>
-      <div className="mb-4 grid grid-cols-2 gap-4">
-        <input className={inputCls} type="email" name="email" placeholder="E-Mail" value={f.email} onChange={set("email")} />
-        <input className={inputCls} type="tel" name="phone" placeholder="Telefon" value={f.phone} onChange={set("phone")} />
-      </div>
-      <textarea
-        name="message"
-        rows={rows}
-        placeholder="Wie können wir Ihnen helfen?"
-        value={f.message}
-        onChange={set("message")}
-        className="mb-8 w-full resize-none border-b border-befi-border bg-transparent px-1 py-3 text-[15px] leading-[1.6] text-befi-ink outline-none transition-colors placeholder:text-befi-muted focus:border-befi-ink"
-      />
-      <button
-        type="submit"
-        className={cn(
-          buttonCls("primary", "lg", false),
-          "w-full transition-colors duration-300",
-          sent && "bg-befi-accent",
-        )}
-      >
-        {sent ? "✓ Nachricht gesendet" : "Anfrage senden"}
-      </button>
     </form>
   );
 }
