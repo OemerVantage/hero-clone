@@ -21,28 +21,23 @@ import {
 } from "@/v2/components/primitives";
 import { allServices, categories, contact, getServiceBySlug, type Service } from "@/v2/data/befi";
 
-function ContactPersonCard() {
+function AdviceCard() {
   return (
-    <div className="flex flex-wrap items-center gap-5 rounded-[24px] bg-befi-brand p-7 text-white">
-      <img
-        src={contact.image}
-        alt={contact.name}
-        className="h-[72px] w-[72px] shrink-0 rounded-full object-cover object-center"
-      />
-      <div className="min-w-[180px] flex-1">
-        <div className="mb-1">
-          <Label onDark>Ihr Ansprechpartner</Label>
-        </div>
-        <p className="m-0 text-[18px] font-semibold">{contact.name}</p>
-        <p className="mb-4 mt-0 text-[14px] text-white/70">{contact.role}</p>
-        <div className="flex flex-wrap gap-2.5">
-          <Button href={contact.phoneHref} variant="light" arrow={false} icon={<Phone size={15} />}>
-            {contact.phone}
-          </Button>
-          <Button href={contact.emailHref} variant="ghost-light" arrow={false} icon={<Mail size={15} />}>
-            E-Mail
-          </Button>
-        </div>
+    <div className="rounded-[24px] bg-befi-brand p-7 text-white">
+      <div className="mb-2">
+        <Label onDark>Persönliche Beratung</Label>
+      </div>
+      <p className="m-0 text-[18px] font-semibold">Wir beraten Sie gerne</p>
+      <p className="mb-5 mt-1 text-[14px] leading-[1.6] text-white/70">
+        Rufen Sie uns an oder schreiben Sie uns – unser Team in Winterthur beantwortet Ihre Fragen.
+      </p>
+      <div className="flex flex-wrap gap-2.5">
+        <Button href={contact.phoneHref} variant="light" arrow={false} icon={<Phone size={15} />}>
+          {contact.phone}
+        </Button>
+        <Button href={contact.emailHref} variant="ghost-light" arrow={false} icon={<Mail size={15} />}>
+          E-Mail
+        </Button>
       </div>
     </div>
   );
@@ -101,7 +96,7 @@ export default function ServiceDetail() {
           <div>
             <img src={s.image} alt={s.title} className={cn(panelRadius, "aspect-[4/3] w-full object-cover")} />
             <div className="mt-5">
-              <ContactPersonCard />
+              <AdviceCard />
             </div>
           </div>
           <div>
